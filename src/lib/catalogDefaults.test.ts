@@ -41,6 +41,7 @@ describe('catalogDefaults', () => {
     expect(entry.displayName).toBe('New Skill');
     expect(entry.classId).toBe('');
     expect(entry.kind).toBe('active');
+    expect(entry.effect).toBe('damage');
     expect(entry.coefficients.basePower).toBe(1.5);
     expect(entry.coefficients.scaling).toEqual([
       { stat: 'attackPower', coefficient: 1.5 },

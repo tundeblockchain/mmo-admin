@@ -40,6 +40,7 @@ export function createDefaultSkill(): SkillDefinition {
     displayName: 'New Skill',
     description: '',
     kind: 'active',
+    effect: 'damage',
     resourceId: null,
     resourceCost: 0,
     cooldownSeconds: 0,

@@ -1,4 +1,5 @@
 import { Box, Chip, Typography } from '@mui/material';
+import { resolveSkillEffect } from '../../lib/skillEffects';
 import type { SkillDefinition } from '../../types/catalog';
 import { CatalogEntityList } from './CatalogEntityList';
 
@@ -45,6 +46,7 @@ export function SkillList({
       renderSecondary={(skill) => (
         <Box component="span" sx={{ display: 'flex', gap: 0.5, mt: 0.5 }}>
           <Chip label={skill.kind} size="small" variant="outlined" />
+          <Chip label={resolveSkillEffect(skill.effect)} size="small" variant="outlined" />
           {skill.coefficients.element && (
             <Chip label={skill.coefficients.element} size="small" variant="outlined" />
           )}

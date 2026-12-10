@@ -1,4 +1,5 @@
 import type { FieldErrors } from '../../lib/catalogValidation';
+import { withDefaultSkillEffect } from '../../lib/skillEffects';
 import type { SkillDefinition } from '../../types/catalog';
 import { CatalogEditorLayout } from '../form';
 import { SkillBasicSection } from './skill/SkillBasicSection';
@@ -22,6 +23,10 @@ export function SkillEditor({
   idError = null,
   fieldErrors = {},
 }: SkillEditorProps) {
+  const handleUpdate = (updated: SkillDefinition) => {
+    onUpdate(withDefaultSkillEffect(updated));
+  };
+
   return (
     <CatalogEditorLayout
       title="Skill Editor"
@@ -29,24 +34,24 @@ export function SkillEditor({
     >
       <SkillIdentitySection
         skillData={skillData}
-        onUpdate={onUpdate}
+        onUpdate={handleUpdate}
         idError={idError}
         fieldErrors={fieldErrors}
       />
-      <SkillBasicSection skillData={skillData} onUpdate={onUpdate} fieldErrors={fieldErrors} />
+      <SkillBasicSection skillData={skillData} onUpdate={handleUpdate} fieldErrors={fieldErrors} />
       <SkillResourceEffectsSection
         skillData={skillData}
-        onUpdate={onUpdate}
+        onUpdate={handleUpdate}
         fieldErrors={fieldErrors}
       />
       <SkillCoefficientsSection
         skillData={skillData}
-        onUpdate={onUpdate}
+        onUpdate={handleUpdate}
         fieldErrors={fieldErrors}
       />
-      <SkillTimingSection skillData={skillData} onUpdate={onUpdate} fieldErrors={fieldErrors} />
-      <SkillStaggerSection skillData={skillData} onUpdate={onUpdate} fieldErrors={fieldErrors} />
-      <SkillPvpSection skillData={skillData} onUpdate={onUpdate} fieldErrors={fieldErrors} />
+      <SkillTimingSection skillData={skillData} onUpdate={handleUpdate} fieldErrors={fieldErrors} />
+      <SkillStaggerSection skillData={skillData} onUpdate={handleUpdate} fieldErrors={fieldErrors} />
+      <SkillPvpSection skillData={skillData} onUpdate={handleUpdate} fieldErrors={fieldErrors} />
     </CatalogEditorLayout>
   );
 }

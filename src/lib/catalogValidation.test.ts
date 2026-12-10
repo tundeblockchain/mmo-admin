@@ -7,7 +7,7 @@ import {
   getSkillFieldErrors,
   getStatusFieldErrors,
 } from './catalogValidation';
-import { INTEGER_ERROR, REQUIRED_ERROR } from './catalogSchema';
+import { ENUM_ERROR, INTEGER_ERROR, REQUIRED_ERROR } from './catalogSchema';
 import type { CombatConstantsData, ResonanceDefinition, SkillDefinition } from '../types/catalog';
 
 const combatConstants: CombatConstantsData = {
@@ -68,6 +68,15 @@ describe('catalogValidation', () => {
       partyBonus: [{ stat: '', bonusPercent: 0.1 }],
     };
     expect(getResonanceFieldErrors(resonance)['partyBonus.0.stat']).toBe(REQUIRED_ERROR);
+  });
+
+  it('accepts a missing skill effect and rejects an invalid value', () => {
+    const withoutEffect = createDefaultSkill();
+    delete withoutEffect.effect;
+    expect(getSkillFieldErrors(withoutEffect)).toEqual({});
+
+    const invalid = { ...createDefaultSkill(), effect: 'burn' } as unknown as SkillDefinition;
+    expect(getSkillFieldErrors(invalid).effect).toBe(ENUM_ERROR);
   });
 
   it('blocks publishing a draft that has field errors', () => {

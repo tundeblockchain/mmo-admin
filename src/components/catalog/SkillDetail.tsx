@@ -10,6 +10,7 @@ import {
   TableRow,
   TableCell,
 } from '@mui/material';
+import { resolveSkillEffect } from '../../lib/skillEffects';
 import type { SkillDefinition } from '../../types/catalog';
 
 interface SkillDetailProps {
@@ -30,6 +31,7 @@ export function SkillDetail({ skillData }: SkillDetailProps) {
   const basicInfo = [
     { label: 'Class', value: skillData.classId },
     { label: 'Kind', value: skillData.kind },
+    { label: 'Effect', value: resolveSkillEffect(skillData.effect) },
     { label: 'Unlock Level', value: skillData.unlockLevel },
     { label: 'Range', value: skillData.range === 0 ? 'Melee/Self' : `${skillData.range}` },
     { label: 'Resource Cost', value: skillData.resourceCost === 0 ? 'None' : `${skillData.resourceCost} ${skillData.resourceId ?? ''}` },
@@ -47,6 +49,7 @@ export function SkillDetail({ skillData }: SkillDetailProps) {
         </Typography>
         <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
           <Chip label={skillData.kind} color="primary" size="small" />
+          <Chip label={resolveSkillEffect(skillData.effect)} size="small" />
           {skillData.coefficients.element && (
             <Chip label={skillData.coefficients.element} size="small" />
           )}

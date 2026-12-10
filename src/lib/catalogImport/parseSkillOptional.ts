@@ -1,8 +1,14 @@
-import { ENUM_ERROR, OBJECT_ERROR, REQUIRED_ERROR } from '../catalogSchema';
-import { ACTIVE_PHASE_TYPES } from '../catalogSchema';
+import {
+  ACTIVE_PHASE_TYPES,
+  ENUM_ERROR,
+  OBJECT_ERROR,
+  REQUIRED_ERROR,
+  SKILL_EFFECTS,
+} from '../catalogSchema';
 import type {
   ActivePhaseType,
   SkillDefinition,
+  SkillEffect,
   SkillTiming,
   StaggerCoefficients,
 } from '../../types/catalog';
@@ -46,8 +52,14 @@ export function parseSkillOptional(
   const timing = parseTiming(record, `${path}.timing`, errors);
   const stagger = parseStagger(record, `${path}.stagger`, errors);
   const pvpMultipliers = parsePvp(record, `${path}.pvpMultipliers`, errors);
+  const effect = parseOptionalSkillEffect(record, `${path}.effect`, errors);
 
-  if (timing === undefined || stagger === undefined || pvpMultipliers === undefined) {
+  if (
+    timing === undefined ||
+    stagger === undefined ||
+    pvpMultipliers === undefined ||
+    effect === undefined
+  ) {
     return undefined;
   }
 
@@ -58,7 +70,20 @@ export function parseSkillOptional(
     ...(timing ? { timing } : {}),
     ...(stagger ? { stagger } : {}),
     ...(pvpMultipliers ? { pvpMultipliers } : {}),
+    ...(effect ? { effect } : {}),
   };
+}
+
+function parseOptionalSkillEffect(
+  record: Record<string, unknown>,
+  path: string,
+  errors: FieldError[],
+): SkillEffect | null | undefined {
+  const raw = readOptionalString(record, 'effect', path, errors);
+  if (raw === undefined) {
+    return null;
+  }
+  return readEnum<SkillEffect>(raw, SKILL_EFFECTS, path, errors, ENUM_ERROR);
 }
 
 function parseTiming(

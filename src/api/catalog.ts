@@ -1,4 +1,5 @@
 import { apiClient } from './client';
+import { withDefaultSkillEffects } from '../lib/skillEffects';
 import {
   normalizeCatalogVersionList,
   normalizeLatestVersions,
@@ -61,9 +62,13 @@ export async function publishCatalog(
   catalogType: CatalogType,
   request: PublishCatalogRequest,
 ): Promise<PublishedCatalogResponse> {
+  const payload: PublishCatalogRequest = {
+    ...request,
+    data: catalogType === 'skill' ? withDefaultSkillEffects(request.data) : request.data,
+  };
   const response = await apiClient.post<PublishedCatalogResponse>(
     `/catalog/${catalogType}/versions`,
-    request,
+    payload,
   );
   return response.data;
 }
