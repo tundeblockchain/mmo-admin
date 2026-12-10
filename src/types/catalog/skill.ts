@@ -116,12 +116,16 @@ export interface PvPMultipliers {
 
 export type SkillKind = 'active' | 'passive' | 'reaction';
 
+export type SkillEffect = 'damage' | 'heal';
+
 export interface SkillDefinition {
   skillId: string;
   classId: ClassId;
   displayName: string;
   description: string;
   kind: SkillKind;
+  /** Optional so older published catalog versions still load. */
+  effect?: SkillEffect;
   resourceId: string | null;
   resourceCost: number;
   resourceEffects?: ResourceEffect[];

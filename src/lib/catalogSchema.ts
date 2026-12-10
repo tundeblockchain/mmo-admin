@@ -33,6 +33,10 @@ export const CLASS_ROLES = ['tank', 'healer', 'dps', 'support'] as const;
 
 export const SKILL_KINDS = ['active', 'passive', 'reaction'] as const;
 
+export const SKILL_EFFECTS = ['damage', 'heal'] as const;
+
+export const DEFAULT_SKILL_EFFECT = 'damage' as const;
+
 export const ELEMENT_IDS = [
   'physical',
   'fire',

@@ -29,6 +29,7 @@ export type {
   ResourceEffect,
   PvPMultipliers,
   SkillKind,
+  SkillEffect,
   SkillDefinition,
   SkillCatalogData,
 } from './skill';

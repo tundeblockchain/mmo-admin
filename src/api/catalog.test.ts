@@ -2,7 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../test/mocks/server';
 import { publishCatalog } from './catalog';
-import { mockClassCatalog, mockCombatConstantsCatalog } from '../test/mocks/catalog-fixtures';
+import {
+  mockClassCatalog,
+  mockCombatConstantsCatalog,
+  mockSkillCatalog,
+} from '../test/mocks/catalog-fixtures';
 
 vi.mock('../auth', () => ({
   getIdToken: vi.fn(),
@@ -135,5 +139,32 @@ describe('publishCatalog', () => {
     await publishCatalog('class', { data: mockClassData });
 
     expect(patchCalled).toBe(false);
+  });
+
+  it('includes damage on published skills that omit effect', async () => {
+    let captured: Array<{ effect?: string }> | null = null;
+    server.use(
+      http.post('*/catalog/skill/versions', async ({ request }) => {
+        const body = (await request.json()) as { data: Array<{ effect?: string }> };
+        captured = body.data;
+        return HttpResponse.json(
+          {
+            catalogType: 'skill',
+            version: 2,
+            status: 'published',
+            createdAt: '2024-06-16T08:00:00.000Z',
+            publishedAt: '2024-06-16T08:00:00.000Z',
+            createdBy: 'test-user-uid',
+          },
+          { status: 201 },
+        );
+      }),
+    );
+
+    expect(mockSkillCatalog.data[0].effect).toBeUndefined();
+    await publishCatalog('skill', { data: mockSkillCatalog.data });
+
+    expect(captured).not.toBeNull();
+    expect(captured![0].effect).toBe('damage');
   });
 });

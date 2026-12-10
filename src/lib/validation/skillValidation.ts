@@ -3,6 +3,7 @@ import {
   ENUM_ERROR,
   REQUIRED_ERROR,
   SKILL_CONDITIONS,
+  SKILL_EFFECTS,
 } from '../catalogSchema';
 import type { SkillDefinition } from '../../types/catalog';
 import {
@@ -27,6 +28,10 @@ export function getSkillFieldErrors(skill: SkillDefinition): FieldErrors {
   requireOptionalFinite(skill.internalCooldownSeconds, errors, 'internalCooldownSeconds');
   requireOptionalFinite(skill.antiDeathDurationSeconds, errors, 'antiDeathDurationSeconds');
   requireOptionalFinite(skill.exhaustedDurationSeconds, errors, 'exhaustedDurationSeconds');
+
+  if (skill.effect !== undefined && !SKILL_EFFECTS.includes(skill.effect)) {
+    errors.effect = ENUM_ERROR;
+  }
 
   skill.resourceEffects?.forEach((effect, index) => {
     if (effect.resourceId.trim() === '') {
