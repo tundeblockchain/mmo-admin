@@ -26,7 +26,12 @@ export function evaluateCatalogDelete(options: {
   snapshot: CatalogEntriesSnapshot;
   ready: CatalogReadiness;
   publishedItemIds?: ReadonlySet<string>;
+  publishedItemsReady?: boolean;
 }): CatalogDeleteEvaluation {
+  if (options.catalogType === 'item' && options.publishedItemsReady === false) {
+    return { status: 'loading' };
+  }
+
   if (options.catalogType === 'item' && options.publishedItemIds?.has(options.entityId)) {
     return { status: 'last-entry', message: PUBLISHED_ITEM_DELETE_MESSAGE };
   }

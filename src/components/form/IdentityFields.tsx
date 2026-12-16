@@ -7,6 +7,7 @@ interface IdentityFieldsProps {
   onIdChange: (value: string) => void;
   idError?: string | null;
   idHelperText: string;
+  idDisabled?: boolean;
   nameLabel?: string;
   nameValue: string;
   onNameChange: (value: string) => void;
@@ -23,6 +24,7 @@ export function IdentityFields({
   onIdChange,
   idError = null,
   idHelperText,
+  idDisabled = false,
   nameLabel = 'Display Name',
   nameValue,
   onNameChange,
@@ -37,10 +39,15 @@ export function IdentityFields({
       <TextField
         label={idLabel}
         value={idValue}
-        onChange={(event) => onIdChange(event.target.value)}
+        onChange={(event) => {
+          if (!idDisabled) {
+            onIdChange(event.target.value);
+          }
+        }}
         fullWidth
         size="small"
         sx={{ mb: 2 }}
+        disabled={idDisabled}
         error={idError !== null}
         helperText={idError ?? idHelperText}
       />

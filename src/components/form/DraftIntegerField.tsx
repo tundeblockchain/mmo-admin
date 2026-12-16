@@ -37,12 +37,15 @@ export function DraftIntegerField({
       value={text}
       onChange={(event) => setText(event.target.value)}
       onBlur={() => {
-        const parsed = Number(text);
+        const trimmed = text.trim();
+        const parsed = Number(trimmed);
+        if (trimmed === '' || !Number.isInteger(parsed)) {
+          setText(String(lastCommittedRef.current));
+          return;
+        }
         lastCommittedRef.current = parsed;
         onChange(parsed);
-        if (Number.isInteger(parsed)) {
-          setText(String(parsed));
-        }
+        setText(String(parsed));
       }}
       size="small"
       fullWidth

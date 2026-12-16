@@ -1,7 +1,11 @@
 import { useCallback } from 'react';
 import { Alert, Grid, TextField } from '@mui/material';
-import { ITEM_RARITIES, MAX_ITEM_WIRE_ID } from '../../lib/catalogSchema';
-import { isPublishedItemId, nextFreeWireId } from '../../lib/itemWireId';
+import {
+  ITEM_RARITIES,
+  MAX_ITEM_WIRE_ID,
+  PUBLISHED_ITEM_ID_LOCKED_HELPER,
+} from '../../lib/catalogSchema';
+import { isItemIdentityLocked, nextFreeWireId } from '../../lib/itemWireId';
 import type { FieldErrors } from '../../lib/catalogValidation';
 import type { ItemDefinition, ItemRarity } from '../../types/catalog';
 import {
@@ -18,6 +22,7 @@ interface ItemEditorProps {
   fieldErrors?: FieldErrors;
   siblingItems?: readonly ItemDefinition[];
   publishedItems?: readonly ItemDefinition[];
+  publishedItemsReady?: boolean;
   formError?: string | null;
 }
 
@@ -28,9 +33,14 @@ export function ItemEditor({
   fieldErrors = {},
   siblingItems = [],
   publishedItems = [],
+  publishedItemsReady = true,
   formError = null,
 }: ItemEditorProps) {
-  const wireIdLocked = isPublishedItemId(publishedItems, itemData.id);
+  const identityLocked = isItemIdentityLocked(
+    publishedItems,
+    itemData.id,
+    publishedItemsReady,
+  );
   const suggestedWireId = nextFreeWireId(siblingItems, publishedItems);
 
   const handleFieldChange = useCallback(
@@ -50,9 +60,18 @@ export function ItemEditor({
       <IdentityFields
         idLabel="Item ID"
         idValue={itemData.id}
-        onIdChange={(value) => handleFieldChange('id', value)}
+        onIdChange={(value) => {
+          if (!identityLocked) {
+            handleFieldChange('id', value);
+          }
+        }}
         idError={idError}
-        idHelperText="Unique catalog key used by drop tables and inventory."
+        idDisabled={identityLocked}
+        idHelperText={
+          identityLocked
+            ? PUBLISHED_ITEM_ID_LOCKED_HELPER
+            : 'Unique catalog key used by drop tables and inventory.'
+        }
         nameLabel="Name"
         nameValue={itemData.name}
         onNameChange={(value) => handleFieldChange('name', value)}
@@ -64,11 +83,15 @@ export function ItemEditor({
           <DraftIntegerField
             label="Wire ID"
             value={itemData.wireId}
-            onChange={(value) => handleFieldChange('wireId', value)}
-            disabled={wireIdLocked}
+            onChange={(value) => {
+              if (!identityLocked) {
+                handleFieldChange('wireId', value);
+              }
+            }}
+            disabled={identityLocked}
             error={fieldErrors.wireId}
             helperText={
-              wireIdLocked
+              identityLocked
                 ? 'Published wireId cannot be changed.'
                 : `Integer 1..${MAX_ITEM_WIRE_ID}. Suggested next free: ${suggestedWireId}.`
             }

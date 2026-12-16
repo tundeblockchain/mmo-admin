@@ -13,6 +13,7 @@ import { requireInteger, requireRange01, type FieldErrors } from './fieldRules';
 export interface CatalogFieldContext {
   siblingItems?: readonly ItemDefinition[];
   publishedItems?: readonly ItemDefinition[];
+  publishedItemsReady?: boolean;
   publishedItemIds?: ReadonlySet<string>;
   publishedDropTableIds?: ReadonlySet<string>;
 }

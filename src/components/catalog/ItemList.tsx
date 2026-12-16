@@ -13,6 +13,7 @@ interface ItemListProps {
   onAdd?: () => void;
   onRequestDelete?: (itemId: string, index: number, displayName: string) => void;
   publishedItemIds?: ReadonlySet<string>;
+  publishedItemsReady?: boolean;
 }
 
 export function ItemList({
@@ -26,6 +27,7 @@ export function ItemList({
   onAdd,
   onRequestDelete,
   publishedItemIds,
+  publishedItemsReady = true,
 }: ItemListProps) {
   return (
     <CatalogEntityList
@@ -43,7 +45,7 @@ export function ItemList({
       isDraft={isDraft}
       onAdd={onAdd}
       onRequestDelete={onRequestDelete}
-      canDelete={(item) => !publishedItemIds?.has(item.id)}
+      canDelete={(item) => publishedItemsReady && !publishedItemIds?.has(item.id)}
       deleteDisabledLabel="Published items cannot be removed"
       renderSecondary={(item) => (
         <Chip label={item.rarity} size="small" sx={{ mt: 0.5, textTransform: 'capitalize' }} />

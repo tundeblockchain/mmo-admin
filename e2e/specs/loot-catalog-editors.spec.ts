@@ -36,6 +36,7 @@ test.describe('Loot catalog editors', () => {
     await expect(page.getByText(LOOT_PUBLISH_ORDER_HINT)).toBeVisible();
     await page.getByText('Iron Shard').click();
     await expect(page.getByRole('heading', { name: 'Item Editor' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Item ID' })).toBeDisabled();
     await expect(page.getByRole('textbox', { name: 'Wire ID' })).toBeDisabled();
     await expect(
       page.getByRole('button', { name: 'Published items cannot be removed' }).first(),

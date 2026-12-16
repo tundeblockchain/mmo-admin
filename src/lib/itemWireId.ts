@@ -79,3 +79,44 @@ export function wireIdError(
 
   return null;
 }
+
+export function publishedItemRetiredMessage(id: string, wireId: number): string {
+  return `item "${id}" (wireId ${wireId}) is missing from the new catalog; retiring items is not allowed`;
+}
+
+export function publishedItemWireChangedMessage(
+  id: string,
+  publishedWireId: number,
+  draftWireId: number,
+): string {
+  return `item "${id}" was published with wireId ${publishedWireId} and cannot change to wireId ${draftWireId}`;
+}
+
+export function publishedItemStabilityErrors(
+  draftItems: readonly ItemDefinition[],
+  publishedItems: readonly ItemDefinition[],
+): string[] {
+  const byId = new Map(draftItems.map((item) => [item.id, item]));
+  const errors: string[] = [];
+  for (const published of publishedItems) {
+    const draft = byId.get(published.id);
+    if (!draft) {
+      errors.push(publishedItemRetiredMessage(published.id, published.wireId));
+      continue;
+    }
+    if (draft.wireId !== published.wireId) {
+      errors.push(
+        publishedItemWireChangedMessage(published.id, published.wireId, draft.wireId),
+      );
+    }
+  }
+  return errors;
+}
+
+export function isItemIdentityLocked(
+  publishedItems: readonly ItemDefinition[],
+  itemId: string,
+  publishedItemsReady = true,
+): boolean {
+  return !publishedItemsReady || isPublishedItemId(publishedItems, itemId);
+}

@@ -22,4 +22,23 @@ describe('DraftIntegerField', () => {
     render(<DraftIntegerField label="Wire ID" value={4} onChange={vi.fn()} disabled />);
     expect(screen.getByRole('textbox', { name: 'Wire ID' })).toBeDisabled();
   });
+
+  it('restores the last committed integer when blur text is empty or not an integer', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DraftIntegerField label="Wire ID" value={4} onChange={onChange} />);
+
+    const field = screen.getByRole('textbox', { name: 'Wire ID' });
+    await user.clear(field);
+    await user.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveValue('4');
+
+    await user.click(field);
+    await user.clear(field);
+    await user.type(field, '1.5');
+    await user.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveValue('4');
+  });
 });

@@ -5,6 +5,7 @@ import {
   type AddEntryEntity,
   type AddEntryValues,
 } from '../../../lib/addEntry';
+import type { CatalogFieldContext } from '../../../lib/catalogValidation';
 import type { CatalogType } from '../../../types/catalog';
 import { AddEntryFields } from './AddEntryFields';
 
@@ -12,6 +13,7 @@ interface AddEntryFormProps {
   catalogType: CatalogType;
   existingIds: string[];
   initialOverrides?: AddEntryValues;
+  fieldContext?: CatalogFieldContext;
   onSubmit: (entry: AddEntryEntity) => void;
   onCancel: () => void;
 }
@@ -20,6 +22,7 @@ export function AddEntryForm({
   catalogType,
   existingIds,
   initialOverrides,
+  fieldContext,
   onSubmit,
   onCancel,
 }: AddEntryFormProps) {
@@ -28,6 +31,7 @@ export function AddEntryForm({
     catalogType,
     existingIds,
     initialOverrides,
+    fieldContext,
   );
 
   return (

@@ -16,7 +16,7 @@ const ironShard: ItemDefinition = {
 };
 
 describe('ItemEditor', () => {
-  it('locks wireId for items already in the latest published version', () => {
+  it('locks item id and wireId for items already in the latest published version', () => {
     render(
       <ItemEditor
         itemData={ironShard}
@@ -26,8 +26,27 @@ describe('ItemEditor', () => {
       />,
     );
 
+    expect(screen.getByRole('textbox', { name: 'Item ID' })).toBeDisabled();
     expect(screen.getByRole('textbox', { name: 'Wire ID' })).toBeDisabled();
+    expect(screen.getByText('Published item ID cannot be changed.')).toBeInTheDocument();
     expect(screen.getByText('Published wireId cannot be changed.')).toBeInTheDocument();
+  });
+
+  it('does not rename a published item id through the identity field', async () => {
+    const user = userEvent.setup();
+    const onUpdate = vi.fn();
+    render(
+      <ItemEditor
+        itemData={ironShard}
+        onUpdate={onUpdate}
+        publishedItems={[ironShard]}
+        siblingItems={[ironShard]}
+      />,
+    );
+
+    await user.click(screen.getByRole('textbox', { name: 'Item ID' }));
+    await user.keyboard('2');
+    expect(onUpdate).not.toHaveBeenCalled();
   });
 
   it('suggests the next free wire id for a new item', () => {
@@ -41,6 +60,7 @@ describe('ItemEditor', () => {
       />,
     );
 
+    expect(screen.getByRole('textbox', { name: 'Item ID' })).toBeEnabled();
     expect(screen.getByRole('textbox', { name: 'Wire ID' })).toBeEnabled();
     expect(screen.getByText(/Suggested next free: 4/)).toBeInTheDocument();
   });

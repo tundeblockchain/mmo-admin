@@ -1,8 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { CatalogType } from '../../types/catalog';
 import { EMPTY_LIST_PUBLISH_MESSAGE } from '../catalogSchema';
-import { createDefaultClass } from '../catalogDefaults';
+import { createDefaultClass, createDefaultItem } from '../catalogDefaults';
+import { publishedItemRetiredMessage } from '../itemWireId';
 import { dirtyDraftsToPublish, publishChangedCatalogs } from './publishChanged';
+import type { ItemDefinition } from '../../types/catalog';
+
+function completeItem(overrides: Partial<ItemDefinition> = {}): ItemDefinition {
+  return {
+    ...createDefaultItem(),
+    id: 'iron_shard',
+    name: 'Iron Shard',
+    iconRef: 'iron.png',
+    wireId: 1,
+    ...overrides,
+  };
+}
 
 const vanguard = { ...createDefaultClass(), classId: 'vanguard' };
 
@@ -71,6 +84,22 @@ describe('publishChangedCatalogs', () => {
       catalogType: 'class',
       status: 'skipped',
       message: EMPTY_LIST_PUBLISH_MESSAGE,
+    });
+  });
+
+  it('blocks publish-all when a published item is missing from the item draft', async () => {
+    const publish = vi.fn();
+    const results = await publishChangedCatalogs(
+      [{ catalogType: 'item', data: [completeItem({ id: 'copper_coil', wireId: 2 })] }],
+      publish,
+      { publishedItems: [completeItem()], publishedItemsReady: true },
+    );
+
+    expect(publish).not.toHaveBeenCalled();
+    expect(results[0]).toEqual({
+      catalogType: 'item',
+      status: 'failed',
+      message: publishedItemRetiredMessage('iron_shard', 1),
     });
   });
 

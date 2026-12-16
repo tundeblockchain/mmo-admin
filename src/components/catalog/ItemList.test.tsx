@@ -40,4 +40,24 @@ describe('ItemList', () => {
     await user.click(screen.getByRole('button', { name: /delete draft only/i }));
     expect(onRequestDelete).toHaveBeenCalledWith('draft_only', 2, 'Draft Only');
   });
+
+  it('keeps every delete disabled until published items have loaded', () => {
+    render(
+      <ItemList
+        items={mockItemCatalog.data}
+        selectedItemId="iron_shard"
+        onSelectItem={vi.fn()}
+        isLoading={false}
+        error={null}
+        isDraft
+        onAdd={vi.fn()}
+        onRequestDelete={vi.fn()}
+        publishedItemsReady={false}
+      />,
+    );
+
+    const deletes = screen.getAllByRole('button', { name: PUBLISHED_ITEM_DELETE_MESSAGE });
+    expect(deletes.length).toBeGreaterThan(0);
+    deletes.forEach((button) => expect(button).toBeDisabled());
+  });
 });

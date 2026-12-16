@@ -117,6 +117,8 @@ export const WIRE_ID_DUPLICATE_ERROR = 'wireId must be unique in this catalog';
 export const WIRE_ID_REUSED_ERROR = 'This wireId is already published on another item';
 export const WIRE_ID_LOCKED_ERROR = 'Published wireId cannot be changed';
 export const PUBLISHED_ITEM_DELETE_MESSAGE = 'Published items cannot be removed';
+export const PUBLISHED_ITEM_ID_LOCKED_HELPER = 'Published item ID cannot be changed.';
+export const PUBLISHED_ITEMS_LOADING_ERROR = 'Latest published items have not loaded yet.';
 export const EMPTY_CATALOG_JSON_ERROR = 'Catalog JSON must include at least one catalog type';
 export const EMPTY_LIST_PUBLISH_MESSAGE =
   'Empty list arrays cannot be published. The server returns 400.';

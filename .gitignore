@@ -25,6 +25,9 @@ firebase-debug.*.log
 *-service-account*.json
 serviceAccountKey*.json
 
+# Coverage
+coverage
+
 # Playwright
 /test-results/
 /playwright-report/

@@ -11,7 +11,7 @@ import { draftHasValidationErrors } from '../../lib/catalogValidation';
 import { supportsAddEntry } from '../../lib/addEntry';
 import type { CatalogType, ItemDefinition } from '../../types/catalog';
 import { nextFreeWireId } from '../../lib/itemWireId';
-import { latestVersionsByType } from './catalogPageUtils';
+import { latestVersionsByType, lootFieldContext } from './catalogPageUtils';
 import { useCatalogQueries } from './useCatalogQueries';
 import { draftNoticeFlags, useCatalogWorkspaceUi } from './useCatalogWorkspaceUi';
 import { useCatalogWorkspaceActions } from './useCatalogWorkspaceActions';
@@ -42,7 +42,12 @@ export function useCatalogWorkspace() {
   const drafts = useDraftStore();
   const draft = drafts[selectedType];
   const latestByType = latestVersionsByType(selection.latestQuery.data?.versions);
-  const queries = useCatalogQueries(drafts, selection.selections, latestByType);
+  const queries = useCatalogQueries(
+    drafts,
+    selection.selections,
+    latestByType,
+    selection.latestQuery.isSuccess,
+  );
   const originalData = queries.originalDataFor(selectedType);
   const latestVersion = selection.latestFor(selectedType);
   const hasPublishedVersion = selection.hasPublishedVersion(selectedType);
@@ -74,7 +79,10 @@ export function useCatalogWorkspace() {
     draft,
     snapshot: dependencySnapshot.snapshot,
     ready: dependencySnapshot.ready,
-    publishedItemIds: new Set(queries.latestPublishedItems.map((item) => item.id)),
+    publishedItemIds: queries.latestPublishedItemsReady
+      ? new Set(queries.latestPublishedItems.map((item) => item.id))
+      : undefined,
+    publishedItemsReady: queries.latestPublishedItemsReady,
     draftActions,
     ui,
   });
@@ -94,6 +102,13 @@ export function useCatalogWorkspace() {
   const showEmptyCatalog = selection.showEmptyCatalog(selectedType) && !draft;
   const existingIds =
     draft && selectedType !== 'combat-constants' ? collectEntityIds(draft.data, selectedType) : [];
+  const fieldContext = lootFieldContext({
+    publishedItems: queries.latestPublishedItems,
+    publishedDropTables: queries.latestPublishedDropTables,
+    publishedItemsReady: queries.latestPublishedItemsReady,
+    publishedDropTablesReady: queries.latestPublishedDropTablesReady,
+    siblingItems: selectedType === 'item' && draft ? (draft.data as ItemDefinition[]) : undefined,
+  });
 
   return {
     selectedType,
@@ -133,21 +148,17 @@ export function useCatalogWorkspace() {
       dismissedStaleWarningId: ui.dismissedStaleWarningId,
     }),
     hasValidationErrors: draft
-      ? draftHasValidationErrors(draft.data, selectedType, {
-          siblingItems: selectedType === 'item' ? (draft.data as ItemDefinition[]) : undefined,
-          publishedItems: queries.latestPublishedItems,
-          publishedItemIds: new Set(queries.latestPublishedItems.map((item) => item.id)),
-          publishedDropTableIds: new Set(
-            queries.latestPublishedDropTables.map((table) => table.id),
-          ),
-        })
+      ? draftHasValidationErrors(draft.data, selectedType, fieldContext)
       : false,
+    addEntryFieldContext: fieldContext,
     canPublish: actions.canPublish,
     originalData: originalData ?? emptyOriginalData(selectedType),
     catalogQueryData: queries.catalogQueryData,
     latestByType,
     latestPublishedItems: queries.latestPublishedItems,
     latestPublishedDropTables: queries.latestPublishedDropTables,
+    latestPublishedItemsReady: queries.latestPublishedItemsReady,
+    latestPublishedDropTablesReady: queries.latestPublishedDropTablesReady,
     nextItemWireId: nextFreeWireId(
       selectedType === 'item' && draft ? (draft.data as ItemDefinition[]) : [],
       queries.latestPublishedItems,

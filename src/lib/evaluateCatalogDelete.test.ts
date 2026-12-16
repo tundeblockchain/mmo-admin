@@ -96,6 +96,19 @@ describe('evaluateCatalogDelete', () => {
     ).toEqual({ status: 'confirm' });
   });
 
+  it('waits to evaluate item deletes until published items have loaded', () => {
+    expect(
+      evaluateCatalogDelete({
+        catalogType: 'item',
+        draftLength: 2,
+        entityId: 'draft_only',
+        snapshot: {},
+        ready,
+        publishedItemsReady: false,
+      }),
+    ).toEqual({ status: 'loading' });
+  });
+
   it('blocks deleting an item that exists in the latest published catalog', () => {
     expect(
       evaluateCatalogDelete({

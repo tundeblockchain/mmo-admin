@@ -31,6 +31,8 @@ function CatalogWorkspacePage() {
   const importExport = useCatalogImportExport({
     published: workspace.catalogQueryData,
     latestVersions: workspace.latestByType,
+    publishedItems: workspace.latestPublishedItems,
+    publishedItemsReady: workspace.latestPublishedItemsReady,
   });
   const showToolbar = workspace.draft !== null || isPublishedVersion(workspace.currentVersion);
 

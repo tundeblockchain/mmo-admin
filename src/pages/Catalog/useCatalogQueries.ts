@@ -12,12 +12,13 @@ import {
 import type { DraftStore } from '../../hooks/draftStore';
 import { publishedVersionOrNull } from '../../lib/catalogVersions';
 import type { CatalogType, DropTableDefinition, ItemDefinition } from '../../types/catalog';
-import { catalogDataByType, type VersionSelections } from './catalogPageUtils';
+import { catalogDataByType, latestCatalogReady, type VersionSelections } from './catalogPageUtils';
 
 export function useCatalogQueries(
   drafts: DraftStore,
   versions: VersionSelections,
   latestByType: VersionSelections,
+  versionsReady: boolean,
 ) {
   const classQuery = useClassCatalog(
     publishedVersionOrNull(drafts.class?.sourceVersion ?? versions.class),
@@ -79,5 +80,15 @@ export function useCatalogQueries(
     originalDataFor: (type: CatalogType) => catalogDataByType(type, catalogQueryData),
     latestPublishedItems: (latestItemQuery.data?.data ?? []) as ItemDefinition[],
     latestPublishedDropTables: (latestDropTableQuery.data?.data ?? []) as DropTableDefinition[],
+    latestPublishedItemsReady: latestCatalogReady(
+      versionsReady,
+      latestByType.item,
+      latestItemQuery.isSuccess,
+    ),
+    latestPublishedDropTablesReady: latestCatalogReady(
+      versionsReady,
+      latestByType['drop-table'],
+      latestDropTableQuery.isSuccess,
+    ),
   };
 }

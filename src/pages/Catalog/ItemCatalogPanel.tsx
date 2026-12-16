@@ -3,7 +3,9 @@ import { ItemDetail } from '../../components/catalog/ItemDetail';
 import { ItemEditor } from '../../components/catalog/ItemEditor';
 import { ItemList } from '../../components/catalog/ItemList';
 import { collectEntityIds, getIdValidationMessage } from '../../lib/catalogIds';
+import { PUBLISHED_ITEMS_LOADING_ERROR } from '../../lib/catalogSchema';
 import { getEntityFieldErrors } from '../../lib/catalogValidation';
+import { publishedItemStabilityErrors } from '../../lib/itemWireId';
 import type { ItemDefinition } from '../../types/catalog';
 import { selectByIndexOrId } from './catalogPageUtils';
 import {
@@ -23,7 +25,13 @@ export function ItemCatalogPanel({ workspace }: { workspace: CatalogWorkspace })
       : null;
   const listProps = draftListProps(workspace);
   const publishedItems = workspace.latestPublishedItems;
-  const publishedItemIds = new Set(publishedItems.map((item) => item.id));
+  const publishedItemsReady = workspace.latestPublishedItemsReady;
+  const publishedItemIds = publishedItemsReady
+    ? new Set(publishedItems.map((item) => item.id))
+    : undefined;
+  const stabilityError = !publishedItemsReady
+    ? PUBLISHED_ITEMS_LOADING_ERROR
+    : publishedItemStabilityErrors(items ?? [], publishedItems)[0];
 
   if (draft && selected) {
     return (
@@ -36,6 +44,7 @@ export function ItemCatalogPanel({ workspace }: { workspace: CatalogWorkspace })
             isLoading={false}
             error={null}
             publishedItemIds={publishedItemIds}
+            publishedItemsReady={publishedItemsReady}
             {...listProps}
           />
         }
@@ -47,13 +56,14 @@ export function ItemCatalogPanel({ workspace }: { workspace: CatalogWorkspace })
             fieldErrors={{
               ...getEntityFieldErrors(selected, 'item', {
                 siblingItems: items,
-                publishedItems,
+                publishedItems: publishedItemsReady ? publishedItems : undefined,
               }),
               ...publishFieldErrors(workspace),
             }}
             siblingItems={items}
             publishedItems={publishedItems}
-            formError={publishFormError(workspace)}
+            publishedItemsReady={publishedItemsReady}
+            formError={stabilityError ?? publishFormError(workspace)}
           />
         }
       />

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultClass, createDefaultSkill, createDefaultStatus } from './catalogDefaults';
+import {
+  createDefaultClass,
+  createDefaultDropTable,
+  createDefaultItem,
+  createDefaultSkill,
+  createDefaultStatus,
+} from './catalogDefaults';
 import {
   draftHasValidationErrors,
   getCombatConstantsFieldErrors,
@@ -8,7 +14,24 @@ import {
   getStatusFieldErrors,
 } from './catalogValidation';
 import { ENUM_ERROR, INTEGER_ERROR, REQUIRED_ERROR } from './catalogSchema';
-import type { CombatConstantsData, ResonanceDefinition, SkillDefinition } from '../types/catalog';
+import type {
+  CombatConstantsData,
+  DropTableDefinition,
+  ItemDefinition,
+  ResonanceDefinition,
+  SkillDefinition,
+} from '../types/catalog';
+
+function completeItem(overrides: Partial<ItemDefinition> = {}): ItemDefinition {
+  return {
+    ...createDefaultItem(),
+    id: 'iron_shard',
+    name: 'Iron Shard',
+    iconRef: 'icons/items/iron_shard.png',
+    wireId: 1,
+    ...overrides,
+  };
+}
 
 const combatConstants: CombatConstantsData = {
   powerScaling: {
@@ -87,5 +110,32 @@ describe('catalogValidation', () => {
     };
 
     expect(draftHasValidationErrors([skill], 'skill')).toBe(true);
+  });
+
+  it('blocks drafts that drop or rewire a published item', () => {
+    const published = [completeItem()];
+    const context = { publishedItems: published, publishedItemsReady: true };
+
+    expect(draftHasValidationErrors(published, 'item', context)).toBe(false);
+    expect(
+      draftHasValidationErrors([completeItem({ id: 'iron_shard2' })], 'item', context),
+    ).toBe(true);
+    expect(draftHasValidationErrors([completeItem({ wireId: 9 })], 'item', context)).toBe(true);
+    expect(
+      draftHasValidationErrors(published, 'item', { publishedItemsReady: false }),
+    ).toBe(true);
+  });
+
+  it('does not flag unknown drop-table refs until published items are ready', () => {
+    const table: DropTableDefinition = {
+      ...createDefaultDropTable(),
+      id: 'drops',
+      entries: [{ itemId: 'iron_shard', chance: 1, minQuantity: 1, maxQuantity: 1 }],
+    };
+
+    expect(draftHasValidationErrors([table], 'drop-table')).toBe(false);
+    expect(
+      draftHasValidationErrors([table], 'drop-table', { publishedItemIds: new Set() }),
+    ).toBe(true);
   });
 });

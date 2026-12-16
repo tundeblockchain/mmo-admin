@@ -8,8 +8,12 @@ import {
 } from './catalogSchema';
 import {
   collectUsedWireIds,
+  isItemIdentityLocked,
   isPublishedItemId,
   nextFreeWireId,
+  publishedItemRetiredMessage,
+  publishedItemStabilityErrors,
+  publishedItemWireChangedMessage,
   wireIdError,
 } from './itemWireId';
 import { createDefaultItem } from './catalogDefaults';
@@ -58,5 +62,23 @@ describe('itemWireId', () => {
   it('treats blank ids as unpublished', () => {
     expect(isPublishedItemId([item({ id: 'iron_shard', wireId: 1 })], '')).toBe(false);
     expect(isPublishedItemId([item({ id: 'iron_shard', wireId: 1 })], 'iron_shard')).toBe(true);
+  });
+
+  it('locks identity until published items are ready', () => {
+    expect(isItemIdentityLocked([], 'new_item', false)).toBe(true);
+    expect(isItemIdentityLocked([], 'new_item', true)).toBe(false);
+    expect(isItemIdentityLocked([item({ id: 'iron_shard', wireId: 1 })], 'iron_shard')).toBe(true);
+  });
+
+  it('reports missing or rewired published items', () => {
+    const published = [item({ id: 'iron_shard', wireId: 1 })];
+
+    expect(publishedItemStabilityErrors(published, published)).toEqual([]);
+    expect(publishedItemStabilityErrors([item({ id: 'other', wireId: 2 })], published)).toEqual([
+      publishedItemRetiredMessage('iron_shard', 1),
+    ]);
+    expect(publishedItemStabilityErrors([item({ id: 'iron_shard', wireId: 9 })], published)).toEqual([
+      publishedItemWireChangedMessage('iron_shard', 1, 9),
+    ]);
   });
 });

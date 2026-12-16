@@ -1,6 +1,6 @@
 import { getEntityId, getIdValidationMessage } from '../catalogIds';
 import { HEX_COLOR_ERROR, HEX_COLOR_PATTERN, REQUIRED_ERROR } from '../catalogSchema';
-import { getEntityFieldErrors } from '../catalogValidation';
+import { getEntityFieldErrors, type CatalogFieldContext } from '../catalogValidation';
 import { hasErrors, type FieldErrors } from '../validation/fieldRules';
 import { getAddEntryConfig, getAddEntryIdField } from './addEntryConfig';
 import { buildAddEntry } from './buildAddEntry';
@@ -11,9 +11,10 @@ export function validateAddEntryValues(
   catalogType: CatalogType,
   values: AddEntryValues,
   existingIds: string[],
+  context: CatalogFieldContext = {},
 ): FieldErrors {
   const entity = buildAddEntry(catalogType, values);
-  const errors: FieldErrors = { ...getEntityFieldErrors(entity, catalogType) };
+  const errors: FieldErrors = { ...getEntityFieldErrors(entity, catalogType, context) };
   const config = getAddEntryConfig(catalogType);
 
   for (const field of config.fields) {
@@ -47,6 +48,7 @@ export function addEntryHasErrors(
   catalogType: CatalogType,
   values: AddEntryValues,
   existingIds: string[],
+  context: CatalogFieldContext = {},
 ): boolean {
-  return hasErrors(validateAddEntryValues(catalogType, values, existingIds));
+  return hasErrors(validateAddEntryValues(catalogType, values, existingIds, context));
 }

@@ -1,11 +1,42 @@
 import { CATALOG_TYPES } from '../../lib/draftKeys';
 import { resolvePublishedVersion } from '../../lib/catalogVersions';
+import type { CatalogFieldContext } from '../../lib/catalogValidation';
 import type {
   CatalogEntityData,
   CatalogType,
   CatalogVersionSummary,
+  DropTableDefinition,
+  ItemDefinition,
   LatestVersions,
 } from '../../types/catalog';
+
+export function latestCatalogReady(
+  versionsReady: boolean,
+  latestVersion: number | null,
+  querySuccess: boolean,
+): boolean {
+  return versionsReady && (latestVersion === null || querySuccess);
+}
+
+export function lootFieldContext(options: {
+  publishedItems: readonly ItemDefinition[];
+  publishedDropTables: readonly DropTableDefinition[];
+  publishedItemsReady: boolean;
+  publishedDropTablesReady: boolean;
+  siblingItems?: readonly ItemDefinition[];
+}): CatalogFieldContext {
+  return {
+    siblingItems: options.siblingItems,
+    publishedItems: options.publishedItemsReady ? options.publishedItems : undefined,
+    publishedItemsReady: options.publishedItemsReady,
+    publishedItemIds: options.publishedItemsReady
+      ? new Set(options.publishedItems.map((item) => item.id))
+      : undefined,
+    publishedDropTableIds: options.publishedDropTablesReady
+      ? new Set(options.publishedDropTables.map((table) => table.id))
+      : undefined,
+  };
+}
 
 export function selectByIndexOrId<T>(
   items: T[] | undefined,

@@ -1,4 +1,5 @@
 import { draftHasInvalidIds } from './catalogIds';
+import { publishedItemStabilityErrors } from './itemWireId';
 import type {
   CatalogEntityData,
   CatalogType,
@@ -87,5 +88,17 @@ export function draftHasValidationErrors(
   catalogType: CatalogType,
   context: CatalogFieldContext = {},
 ): boolean {
+  if (catalogType === 'item') {
+    if (context.publishedItemsReady === false) {
+      return true;
+    }
+    if (
+      Array.isArray(data) &&
+      context.publishedItems !== undefined &&
+      publishedItemStabilityErrors(data as ItemDefinition[], context.publishedItems).length > 0
+    ) {
+      return true;
+    }
+  }
   return draftHasInvalidIds(data, catalogType) || draftHasFieldErrors(data, catalogType, context);
 }

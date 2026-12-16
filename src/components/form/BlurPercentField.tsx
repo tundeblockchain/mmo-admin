@@ -40,6 +40,7 @@ export function BlurPercentField({
       onBlur={() => {
         const parsed = parseFiniteNumber(text);
         if (parsed === null) {
+          setText(formatPercentDisplay(lastCommittedRef.current));
           return;
         }
         const stored = toStoredDecimal(parsed);

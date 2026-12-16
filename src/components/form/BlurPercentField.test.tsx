@@ -19,4 +19,18 @@ describe('BlurPercentField', () => {
     await user.tab();
     expect(onChange).toHaveBeenCalledWith(0.125);
   });
+
+  it('restores the last committed percent when blur text cannot be parsed', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<BlurPercentField label="Chance" value={0.8} onChange={onChange} />);
+
+    const field = screen.getByRole('textbox', { name: 'Chance (%)' });
+    await user.clear(field);
+    await user.type(field, 'abc');
+    await user.tab();
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveValue('80');
+  });
 });

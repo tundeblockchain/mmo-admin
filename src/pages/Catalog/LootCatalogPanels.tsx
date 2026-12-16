@@ -25,7 +25,9 @@ export function DropTableCatalogPanel({ workspace }: { workspace: CatalogWorkspa
       ? getIdValidationMessage(selected.id, collectEntityIds(tables ?? [], 'drop-table'))
       : null;
   const listProps = draftListProps(workspace);
-  const publishedItemIds = new Set(workspace.latestPublishedItems.map((item) => item.id));
+  const publishedItemIds = workspace.latestPublishedItemsReady
+    ? new Set(workspace.latestPublishedItems.map((item) => item.id))
+    : undefined;
 
   if (draft && selected) {
     return (
@@ -83,9 +85,9 @@ export function MonsterCatalogPanel({ workspace }: { workspace: CatalogWorkspace
       ? getIdValidationMessage(selected.id, collectEntityIds(monsters ?? [], 'monster'))
       : null;
   const listProps = draftListProps(workspace);
-  const publishedDropTableIds = new Set(
-    workspace.latestPublishedDropTables.map((table) => table.id),
-  );
+  const publishedDropTableIds = workspace.latestPublishedDropTablesReady
+    ? new Set(workspace.latestPublishedDropTables.map((table) => table.id))
+    : undefined;
 
   if (draft && selected) {
     return (

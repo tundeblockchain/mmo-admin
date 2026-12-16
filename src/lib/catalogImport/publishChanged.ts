@@ -1,5 +1,7 @@
-import { EMPTY_LIST_PUBLISH_MESSAGE } from '../catalogSchema';
+import { EMPTY_LIST_PUBLISH_MESSAGE, PUBLISHED_ITEMS_LOADING_ERROR } from '../catalogSchema';
 import { CATALOG_TYPES } from '../draftKeys';
+import { draftHasValidationErrors } from '../catalogValidation';
+import { publishedItemStabilityErrors } from '../itemWireId';
 import {
   ADMIN_ACCESS_REQUIRED_MESSAGE,
   isAdminForbiddenStatus,
@@ -7,10 +9,16 @@ import {
 import type {
   CatalogEntityData,
   CatalogType,
+  ItemDefinition,
   PublishCatalogRequest,
   PublishedCatalogResponse,
 } from '../../types/catalog';
 import type { PublishableDraft, PublishTypeResult } from './types';
+
+export interface PublishChangedContext {
+  publishedItems?: readonly ItemDefinition[];
+  publishedItemsReady?: boolean;
+}
 
 export function isEmptyListPublish(catalogType: CatalogType, data: CatalogEntityData): boolean {
   return catalogType !== 'combat-constants' && Array.isArray(data) && data.length === 0;
@@ -22,6 +30,7 @@ export async function publishChangedCatalogs(
     catalogType: CatalogType,
     request: PublishCatalogRequest,
   ) => Promise<PublishedCatalogResponse>,
+  context: PublishChangedContext = {},
 ): Promise<PublishTypeResult[]> {
   const results: PublishTypeResult[] = [];
 
@@ -31,6 +40,16 @@ export async function publishChangedCatalogs(
         catalogType: item.catalogType,
         status: 'skipped',
         message: EMPTY_LIST_PUBLISH_MESSAGE,
+      });
+      continue;
+    }
+
+    const itemBlock = itemCatalogPublishMessage(item, context);
+    if (itemBlock) {
+      results.push({
+        catalogType: item.catalogType,
+        status: 'failed',
+        message: itemBlock,
       });
       continue;
     }
@@ -72,4 +91,32 @@ export function dirtyDraftsToPublish(
     }
   }
   return items;
+}
+
+function itemCatalogPublishMessage(
+  item: PublishableDraft,
+  context: PublishChangedContext,
+): string | null {
+  if (item.catalogType !== 'item') {
+    return null;
+  }
+  if (context.publishedItemsReady === false) {
+    return PUBLISHED_ITEMS_LOADING_ERROR;
+  }
+  const items = item.data as ItemDefinition[];
+  const published = context.publishedItems ?? [];
+  const stability = publishedItemStabilityErrors(items, published);
+  if (stability.length > 0) {
+    return stability[0];
+  }
+  if (
+    draftHasValidationErrors(items, 'item', {
+      siblingItems: items,
+      publishedItems: published,
+      publishedItemsReady: true,
+    })
+  ) {
+    return 'Item draft has validation errors.';
+  }
+  return null;
 }
