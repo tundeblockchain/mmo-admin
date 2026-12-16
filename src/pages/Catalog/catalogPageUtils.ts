@@ -22,14 +22,7 @@ export function selectByIndexOrId<T>(
   return items.find((item) => getId(item) === selectedId) ?? null;
 }
 
-export interface VersionSelections {
-  class: number | null;
-  skill: number | null;
-  'combat-constants': number | null;
-  status: number | null;
-  element: number | null;
-  resonance: number | null;
-}
+export type VersionSelections = Record<CatalogType, number | null>;
 
 export interface PendingDelete {
   index: number;
@@ -46,27 +39,21 @@ export function catalogDataByType(
 }
 
 export function emptyVersionSelections(): VersionSelections {
-  return {
-    class: null,
-    skill: null,
-    'combat-constants': null,
-    status: null,
-    element: null,
-    resonance: null,
-  };
+  const resolved = {} as VersionSelections;
+  for (const catalogType of CATALOG_TYPES) {
+    resolved[catalogType] = null;
+  }
+  return resolved;
 }
 
 export function latestVersionsByType(
   latest: Partial<Record<CatalogType, number>> | undefined,
 ): VersionSelections {
-  return {
-    class: latest?.class ?? null,
-    skill: latest?.skill ?? null,
-    'combat-constants': latest?.['combat-constants'] ?? null,
-    status: latest?.status ?? null,
-    element: latest?.element ?? null,
-    resonance: latest?.resonance ?? null,
-  };
+  const resolved = emptyVersionSelections();
+  for (const catalogType of CATALOG_TYPES) {
+    resolved[catalogType] = latest?.[catalogType] ?? null;
+  }
+  return resolved;
 }
 
 export function resolveVersionSelections(

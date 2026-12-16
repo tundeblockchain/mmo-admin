@@ -21,8 +21,12 @@ interface UseAddEntryFormResult {
 export function useAddEntryForm(
   catalogType: CatalogType,
   existingIds: string[],
+  initialOverrides?: AddEntryValues,
 ): UseAddEntryFormResult {
-  const [values, setValues] = useState<AddEntryValues>(() => initialAddEntryValues(catalogType));
+  const [values, setValues] = useState<AddEntryValues>(() => ({
+    ...initialAddEntryValues(catalogType),
+    ...initialOverrides,
+  }));
   const errors = validateAddEntryValues(catalogType, values, existingIds);
   const canSubmit = !addEntryHasErrors(catalogType, values, existingIds);
 

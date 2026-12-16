@@ -9,7 +9,8 @@ import { useCatalogDependencySnapshot } from '../../hooks/useLatestCatalogEntrie
 import { publishedVersionOrNull } from '../../lib/catalogVersions';
 import { draftHasValidationErrors } from '../../lib/catalogValidation';
 import { supportsAddEntry } from '../../lib/addEntry';
-import type { CatalogType } from '../../types/catalog';
+import type { CatalogType, ItemDefinition } from '../../types/catalog';
+import { nextFreeWireId } from '../../lib/itemWireId';
 import { latestVersionsByType } from './catalogPageUtils';
 import { useCatalogQueries } from './useCatalogQueries';
 import { draftNoticeFlags, useCatalogWorkspaceUi } from './useCatalogWorkspaceUi';
@@ -40,7 +41,8 @@ export function useCatalogWorkspace() {
 
   const drafts = useDraftStore();
   const draft = drafts[selectedType];
-  const queries = useCatalogQueries(drafts, selection.selections);
+  const latestByType = latestVersionsByType(selection.latestQuery.data?.versions);
+  const queries = useCatalogQueries(drafts, selection.selections, latestByType);
   const originalData = queries.originalDataFor(selectedType);
   const latestVersion = selection.latestFor(selectedType);
   const hasPublishedVersion = selection.hasPublishedVersion(selectedType);
@@ -72,6 +74,7 @@ export function useCatalogWorkspace() {
     draft,
     snapshot: dependencySnapshot.snapshot,
     ready: dependencySnapshot.ready,
+    publishedItemIds: new Set(queries.latestPublishedItems.map((item) => item.id)),
     draftActions,
     ui,
   });
@@ -112,6 +115,9 @@ export function useCatalogWorkspace() {
     elementQuery: queries.elementQuery,
     resonanceQuery: queries.resonanceQuery,
     combatConstantsQuery: queries.combatConstantsQuery,
+    itemQuery: queries.itemQuery,
+    dropTableQuery: queries.dropTableQuery,
+    monsterQuery: queries.monsterQuery,
     publishCatalog: actions.publishCatalog,
     allVersions: selection.allVersions,
     currentVersion,
@@ -126,11 +132,26 @@ export function useCatalogWorkspace() {
       dismissedRestoreNoticeId: ui.dismissedRestoreNoticeId,
       dismissedStaleWarningId: ui.dismissedStaleWarningId,
     }),
-    hasValidationErrors: draft ? draftHasValidationErrors(draft.data, selectedType) : false,
+    hasValidationErrors: draft
+      ? draftHasValidationErrors(draft.data, selectedType, {
+          siblingItems: selectedType === 'item' ? (draft.data as ItemDefinition[]) : undefined,
+          publishedItems: queries.latestPublishedItems,
+          publishedItemIds: new Set(queries.latestPublishedItems.map((item) => item.id)),
+          publishedDropTableIds: new Set(
+            queries.latestPublishedDropTables.map((table) => table.id),
+          ),
+        })
+      : false,
     canPublish: actions.canPublish,
     originalData: originalData ?? emptyOriginalData(selectedType),
     catalogQueryData: queries.catalogQueryData,
-    latestByType: latestVersionsByType(selection.latestQuery.data?.versions),
+    latestByType,
+    latestPublishedItems: queries.latestPublishedItems,
+    latestPublishedDropTables: queries.latestPublishedDropTables,
+    nextItemWireId: nextFreeWireId(
+      selectedType === 'item' && draft ? (draft.data as ItemDefinition[]) : [],
+      queries.latestPublishedItems,
+    ),
     draftActions,
     handleVersionChange,
     handleSelectEntity: (id: string, index: number) => {

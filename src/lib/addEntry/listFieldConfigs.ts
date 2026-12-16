@@ -1,5 +1,6 @@
 import {
   CLASS_ROLES,
+  ITEM_RARITIES,
   PRIMARY_RESOURCES,
   SKILL_KINDS,
   STATUS_CATEGORIES,
@@ -116,5 +117,75 @@ export const RESONANCE_ADD_ENTRY_CONFIG: AddEntryConfig = {
     },
     { key: 'displayName', label: 'Display Name', kind: 'text' },
     { key: 'description', label: 'Description', kind: 'textarea' },
+  ],
+};
+
+export const ITEM_ADD_ENTRY_CONFIG: AddEntryConfig = {
+  catalogType: 'item',
+  title: 'Add Item',
+  entityLabel: 'Item',
+  fields: [
+    {
+      key: 'id',
+      label: 'Item ID',
+      kind: 'text',
+      required: true,
+      idField: true,
+      helperText: 'Unique identifier for this item (e.g. iron_shard).',
+    },
+    { key: 'name', label: 'Name', kind: 'text', required: true },
+    {
+      key: 'wireId',
+      label: 'Wire ID',
+      kind: 'number',
+      step: 1,
+      helperText: 'Integer 1..2147483647 used on the game wire. Suggested next free value is filled in.',
+    },
+    { key: 'iconRef', label: 'Icon Ref', kind: 'text', required: true },
+    { key: 'stackSize', label: 'Stack Size', kind: 'number', step: 1 },
+    { key: 'rarity', label: 'Rarity', kind: 'select', options: ITEM_RARITIES },
+  ],
+};
+
+export const DROP_TABLE_ADD_ENTRY_CONFIG: AddEntryConfig = {
+  catalogType: 'drop-table',
+  title: 'Add Drop Table',
+  entityLabel: 'Drop Table',
+  fields: [
+    {
+      key: 'id',
+      label: 'Drop Table ID',
+      kind: 'text',
+      required: true,
+      idField: true,
+      helperText: 'Unique identifier for this drop table (e.g. rustback_drops).',
+    },
+  ],
+};
+
+export const MONSTER_ADD_ENTRY_CONFIG: AddEntryConfig = {
+  catalogType: 'monster',
+  title: 'Add Monster',
+  entityLabel: 'Monster',
+  fields: [
+    {
+      key: 'id',
+      label: 'Monster ID',
+      kind: 'text',
+      required: true,
+      idField: true,
+      helperText: 'Unique identifier for this monster (e.g. rustback_beetle).',
+    },
+    { key: 'name', label: 'Name', kind: 'text', required: true },
+    {
+      key: 'dropTableId',
+      label: 'Drop Table',
+      kind: 'catalog-select',
+      catalogType: 'drop-table',
+      required: true,
+      includeDraft: false,
+    },
+    { key: 'xpReward', label: 'XP Reward', kind: 'number', step: 1 },
+    { key: 'moneyReward', label: 'Money Reward', kind: 'number', step: 1 },
   ],
 };

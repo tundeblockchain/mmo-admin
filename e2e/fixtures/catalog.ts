@@ -2,8 +2,11 @@ import type { Page, Route } from '@playwright/test';
 import {
   mockClassCatalog,
   mockCombatConstantsCatalog,
+  mockDropTableCatalog,
   mockElementCatalog,
+  mockItemCatalog,
   mockLatestVersions,
+  mockMonsterCatalog,
   mockResonanceCatalog,
   mockSkillCatalog,
   mockStatusCatalog,
@@ -144,6 +147,21 @@ export async function installCatalogRoutes(
 
     if (method === 'GET' && /^\/catalog\/combat-constants\/v\/\d+$/.test(path)) {
       await json(route, 200, mockCombatConstantsCatalog);
+      return;
+    }
+
+    if (method === 'GET' && /^\/catalog\/item\/v\/\d+$/.test(path)) {
+      await json(route, 200, mockItemCatalog);
+      return;
+    }
+
+    if (method === 'GET' && /^\/catalog\/drop-table\/v\/\d+$/.test(path)) {
+      await json(route, 200, mockDropTableCatalog);
+      return;
+    }
+
+    if (method === 'GET' && /^\/catalog\/monster\/v\/\d+$/.test(path)) {
+      await json(route, 200, mockMonsterCatalog);
       return;
     }
 

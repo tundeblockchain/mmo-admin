@@ -1,7 +1,12 @@
 import { collectEntityIds, getEntityId, getIdValidationMessage } from '../catalogIds';
 import { getCombatConstantsFieldErrors, getEntityFieldErrors } from '../catalogValidation';
 import { CATALOG_TYPES } from '../draftKeys';
-import type { CatalogEntityData, CatalogType, CombatConstantsData } from '../../types/catalog';
+import type {
+  CatalogEntityData,
+  CatalogType,
+  CombatConstantsData,
+  ItemDefinition,
+} from '../../types/catalog';
 import { parseCatalogBundle, parseCatalogJson } from './parseBundle';
 import { collectCrossRefErrors } from './validateCrossRefs';
 import type { BundleParseResult, CatalogBundle, FieldError } from './types';
@@ -51,15 +56,19 @@ function fieldErrorsForType(data: CatalogEntityData, catalogType: CatalogType): 
 
   const items = data as unknown[];
   const ids = collectEntityIds(data, catalogType);
+  const context =
+    catalogType === 'item' ? { siblingItems: items as ItemDefinition[] } : {};
   const errors: FieldError[] = [];
   items.forEach((entity, index) => {
     const idMessage = getIdValidationMessage(getEntityId(entity, catalogType), ids);
     if (idMessage) {
       errors.push({ path: `${catalogType}.${index}`, message: idMessage });
     }
-    Object.entries(getEntityFieldErrors(entity, catalogType)).forEach(([path, message]) => {
-      errors.push({ path: `${catalogType}.${index}.${path}`, message });
-    });
+    Object.entries(getEntityFieldErrors(entity, catalogType, context)).forEach(
+      ([path, message]) => {
+        errors.push({ path: `${catalogType}.${index}.${path}`, message });
+      },
+    );
   });
   return errors;
 }

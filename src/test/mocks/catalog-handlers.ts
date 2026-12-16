@@ -2,8 +2,11 @@ import { http, HttpResponse } from 'msw';
 import {
   mockClassCatalog,
   mockCombatConstantsCatalog,
+  mockDropTableCatalog,
   mockElementCatalog,
+  mockItemCatalog,
   mockLatestVersions,
+  mockMonsterCatalog,
   mockResonanceCatalog,
   mockSkillCatalog,
   mockStatusCatalog,
@@ -13,8 +16,11 @@ import {
 export {
   mockClassCatalog,
   mockCombatConstantsCatalog,
+  mockDropTableCatalog,
   mockElementCatalog,
+  mockItemCatalog,
   mockLatestVersions,
+  mockMonsterCatalog,
   mockResonanceCatalog,
   mockSkillCatalog,
   mockStatusCatalog,
@@ -38,6 +44,9 @@ let nextVersions: Record<string, number> = {
   status: 2,
   element: 2,
   resonance: 2,
+  item: 2,
+  'drop-table': 2,
+  monster: 2,
 };
 
 export function resetMockVersionCounters(): void {
@@ -48,6 +57,9 @@ export function resetMockVersionCounters(): void {
     status: 2,
     element: 2,
     resonance: 2,
+    item: 2,
+    'drop-table': 2,
+    monster: 2,
   };
 }
 
@@ -82,6 +94,18 @@ export const catalogHandlers = [
 
   http.get('*/catalog/combat-constants/v/:version', () => {
     return HttpResponse.json(mockCombatConstantsCatalog);
+  }),
+
+  http.get('*/catalog/item/v/:version', () => {
+    return HttpResponse.json(mockItemCatalog);
+  }),
+
+  http.get('*/catalog/drop-table/v/:version', () => {
+    return HttpResponse.json(mockDropTableCatalog);
+  }),
+
+  http.get('*/catalog/monster/v/:version', () => {
+    return HttpResponse.json(mockMonsterCatalog);
   }),
 
   http.post('*/catalog/:catalogType/versions', async ({ request, params }) => {

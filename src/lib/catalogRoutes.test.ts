@@ -17,6 +17,9 @@ const expectedTypes: CatalogType[] = [
   'status',
   'element',
   'resonance',
+  'item',
+  'drop-table',
+  'monster',
 ];
 
 describe('catalogRoutes', () => {
@@ -34,6 +37,9 @@ describe('catalogRoutes', () => {
     expect(catalogTypeFromSection('statuses')).toBe('status');
     expect(catalogTypeFromSection('elements')).toBe('element');
     expect(catalogTypeFromSection('resonance')).toBe('resonance');
+    expect(catalogTypeFromSection('items')).toBe('item');
+    expect(catalogTypeFromSection('drop-tables')).toBe('drop-table');
+    expect(catalogTypeFromSection('monsters')).toBe('monster');
     expect(catalogTypeFromSection(undefined)).toBeNull();
     expect(catalogTypeFromSection('unknown')).toBeNull();
   });

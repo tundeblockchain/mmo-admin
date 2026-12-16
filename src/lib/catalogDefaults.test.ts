@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import {
   createDefaultClass,
   createDefaultCombatConstants,
+  createDefaultDropTable,
+  createDefaultItem,
+  createDefaultMonster,
   createDefaultSkill,
   createDefaultStatus,
   createDefaultElement,
@@ -88,5 +91,24 @@ describe('catalogDefaults', () => {
     expect(entry.powerScaling.physicalPower.strengthMultiplier).toBe(2);
     expect(entry.critical.baseCritChance).toBe(0.05);
     expect(entry.defense.maxArmorReduction).toBe(0.75);
+  });
+
+  it('creates loot catalog defaults', () => {
+    expect(createDefaultItem(4)).toEqual({
+      id: '',
+      wireId: 4,
+      name: 'New Item',
+      iconRef: '',
+      stackSize: 1,
+      rarity: 'common',
+    });
+    expect(createDefaultDropTable()).toEqual({ id: '', entries: [] });
+    expect(createDefaultMonster()).toEqual({
+      id: '',
+      name: 'New Monster',
+      dropTableId: '',
+      xpReward: 0,
+      moneyReward: 0,
+    });
   });
 });

@@ -18,6 +18,8 @@ export interface CatalogEntityListProps<T> {
   isDraft?: boolean;
   onAdd?: () => void;
   onRequestDelete?: (id: string, index: number, displayName: string) => void;
+  canDelete?: (item: T) => boolean;
+  deleteDisabledLabel?: string;
   renderSecondary?: (item: T) => ReactNode;
   renderMeta?: (item: T) => ReactNode;
   renderLeading?: (item: T) => ReactNode;
@@ -39,6 +41,8 @@ export function CatalogEntityList<T>({
   isDraft = false,
   onAdd,
   onRequestDelete,
+  canDelete,
+  deleteDisabledLabel,
   renderSecondary,
   renderMeta,
   renderLeading,
@@ -79,6 +83,8 @@ export function CatalogEntityList<T>({
     untitledLabel,
     onSelect,
     onRequestDelete,
+    canDelete,
+    deleteDisabledLabel,
     renderSecondary,
     renderMeta,
     renderLeading,

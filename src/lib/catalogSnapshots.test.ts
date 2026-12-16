@@ -68,6 +68,9 @@ describe('mergeDraftAndPublished', () => {
         status: { entries: [], ready: true },
         element: { entries: [], ready: true },
         resonance: { entries: [], ready: true },
+        item: { entries: [], ready: true },
+        'drop-table': { entries: [], ready: true },
+        monster: { entries: [], ready: true },
       },
     );
 

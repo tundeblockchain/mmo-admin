@@ -1,7 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchClassCatalog,
+  fetchDropTableCatalog,
   fetchElementCatalog,
+  fetchItemCatalog,
+  fetchMonsterCatalog,
   fetchResonanceCatalog,
   fetchSkillCatalog,
   fetchStatusCatalog,
@@ -38,6 +41,12 @@ function fetchPublishedCatalog(
       return fetchElementCatalog(version);
     case 'resonance':
       return fetchResonanceCatalog(version);
+    case 'item':
+      return fetchItemCatalog(version);
+    case 'drop-table':
+      return fetchDropTableCatalog(version);
+    case 'monster':
+      return fetchMonsterCatalog(version);
   }
 }
 
@@ -48,7 +57,11 @@ function publishedEntities(data: AnyCatalogData | undefined): unknown[] {
   return data.data;
 }
 
-export function useCatalogOptions(catalogType: CatalogReferenceType): CatalogOptionsResult {
+export function useCatalogOptions(
+  catalogType: CatalogReferenceType,
+  options?: { includeDraft?: boolean },
+): CatalogOptionsResult {
+  const includeDraft = options?.includeDraft ?? true;
   const latest = useLatestCatalogVersions();
   const version = latest.data?.versions[catalogType] ?? null;
   const published = useQuery({
@@ -63,16 +76,16 @@ export function useCatalogOptions(catalogType: CatalogReferenceType): CatalogOpt
     staleTime: Infinity,
   });
   const draft = useDraft(catalogType);
-  const options = mergeCatalogOptions(
+  const merged = mergeCatalogOptions(
     catalogType,
     publishedEntities(published.data),
-    catalogEntities(draft?.data),
+    includeDraft ? catalogEntities(draft?.data) : [],
   );
   const isLoading = latest.isPending || (version !== null && published.isPending);
 
   return {
-    options,
+    options: merged,
     isLoading,
-    isEmpty: !isLoading && options.length === 0,
+    isEmpty: !isLoading && merged.length === 0,
   };
 }

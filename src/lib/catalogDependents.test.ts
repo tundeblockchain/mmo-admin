@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { mockClassCatalog, mockSkillCatalog } from '../test/mocks/catalog-fixtures';
+import {
+  mockClassCatalog,
+  mockDropTableCatalog,
+  mockMonsterCatalog,
+  mockSkillCatalog,
+} from '../test/mocks/catalog-fixtures';
 import {
   findCatalogDependents,
   isSnapshotReadyFor,
@@ -14,6 +19,9 @@ const ready: CatalogReadiness = {
   status: true,
   element: true,
   resonance: true,
+  item: true,
+  'drop-table': true,
+  monster: true,
 };
 
 const snapshot: CatalogEntriesSnapshot = {
@@ -111,6 +119,18 @@ describe('findCatalogDependents', () => {
   it('returns no dependents for skills', () => {
     expect(findCatalogDependents('skill', 'vanguard_cleaving_strike', snapshot)).toEqual([]);
   });
+
+  it('finds drop tables that reference an item', () => {
+    expect(
+      findCatalogDependents('item', 'iron_shard', { 'drop-table': mockDropTableCatalog.data }),
+    ).toEqual([{ catalogType: 'drop-table', id: 'rustback_drops', displayName: 'rustback_drops' }]);
+  });
+
+  it('finds monsters that reference a drop table', () => {
+    expect(findCatalogDependents('drop-table', 'rustback_drops', { monster: mockMonsterCatalog.data })).toEqual([
+      { catalogType: 'monster', id: 'rustback_beetle', displayName: 'Rustback Beetle' },
+    ]);
+  });
 });
 
 describe('isSnapshotReadyFor', () => {
@@ -119,5 +139,8 @@ describe('isSnapshotReadyFor', () => {
     expect(isSnapshotReadyFor('skill', { ...ready, skill: false })).toBe(true);
     expect(isSnapshotReadyFor('element', { ...ready, element: false })).toBe(false);
     expect(isSnapshotReadyFor('resonance', ready)).toBe(true);
+    expect(isSnapshotReadyFor('item', { ...ready, 'drop-table': false })).toBe(false);
+    expect(isSnapshotReadyFor('drop-table', { ...ready, monster: false })).toBe(false);
+    expect(isSnapshotReadyFor('monster', { ...ready, item: false })).toBe(true);
   });
 });

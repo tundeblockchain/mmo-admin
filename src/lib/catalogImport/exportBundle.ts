@@ -70,6 +70,15 @@ function assignBundleData(
     case 'resonance':
       bundle.resonance = data as CatalogBundle['resonance'];
       break;
+    case 'item':
+      bundle.item = data as CatalogBundle['item'];
+      break;
+    case 'drop-table':
+      bundle['drop-table'] = data as CatalogBundle['drop-table'];
+      break;
+    case 'monster':
+      bundle.monster = data as CatalogBundle['monster'];
+      break;
     case 'combat-constants':
       bundle['combat-constants'] = data as CatalogBundle['combat-constants'];
       break;

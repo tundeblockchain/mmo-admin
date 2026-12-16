@@ -1,4 +1,5 @@
 import { EMPTY_LIST_PUBLISH_MESSAGE } from '../catalogSchema';
+import { CATALOG_TYPES } from '../draftKeys';
 import {
   ADMIN_ACCESS_REQUIRED_MESSAGE,
   isAdminForbiddenStatus,
@@ -64,11 +65,11 @@ export function dirtyDraftsToPublish(
   drafts: Partial<Record<CatalogType, { isDirty: boolean; data: CatalogEntityData } | null>>,
 ): PublishableDraft[] {
   const items: PublishableDraft[] = [];
-  (Object.keys(drafts) as CatalogType[]).forEach((catalogType) => {
+  for (const catalogType of CATALOG_TYPES) {
     const draft = drafts[catalogType];
     if (draft?.isDirty) {
       items.push({ catalogType, data: draft.data });
     }
-  });
+  }
   return items;
 }

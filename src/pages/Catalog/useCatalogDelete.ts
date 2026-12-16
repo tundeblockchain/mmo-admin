@@ -14,6 +14,7 @@ interface UseCatalogDeleteOptions {
   draft: DraftState | null;
   snapshot: CatalogEntriesSnapshot;
   ready: CatalogReadiness;
+  publishedItemIds?: ReadonlySet<string>;
   draftActions: { handleConfirmDelete: (index: number) => void };
   ui: ReturnType<typeof useCatalogWorkspaceUi>;
 }
@@ -23,6 +24,7 @@ export function useCatalogDelete({
   draft,
   snapshot,
   ready,
+  publishedItemIds,
   draftActions,
   ui,
 }: UseCatalogDeleteOptions) {
@@ -33,6 +35,7 @@ export function useCatalogDelete({
         entityId: ui.pendingDelete.entityId,
         snapshot,
         ready,
+        publishedItemIds,
       })
     : null;
 

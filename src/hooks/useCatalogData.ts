@@ -6,6 +6,9 @@ import {
   fetchElementCatalog,
   fetchResonanceCatalog,
   fetchCombatConstantsCatalog,
+  fetchItemCatalog,
+  fetchDropTableCatalog,
+  fetchMonsterCatalog,
 } from '../api/catalog';
 import { queryKeys } from './queryKeys';
 import type {
@@ -15,6 +18,9 @@ import type {
   ElementCatalogData,
   ResonanceCatalogData,
   CombatConstantsCatalogData,
+  ItemCatalogData,
+  DropTableCatalogData,
+  MonsterCatalogData,
 } from '../types/catalog';
 
 export function useClassCatalog(version: number | null): UseQueryResult<ClassCatalogData> {
@@ -66,6 +72,33 @@ export function useCombatConstantsCatalog(version: number | null): UseQueryResul
   return useQuery({
     queryKey: queryKeys.catalog.data('combat-constants', version ?? 0),
     queryFn: () => fetchCombatConstantsCatalog(version!),
+    enabled: version !== null,
+    staleTime: Infinity,
+  });
+}
+
+export function useItemCatalog(version: number | null): UseQueryResult<ItemCatalogData> {
+  return useQuery({
+    queryKey: queryKeys.catalog.data('item', version ?? 0),
+    queryFn: () => fetchItemCatalog(version!),
+    enabled: version !== null,
+    staleTime: Infinity,
+  });
+}
+
+export function useDropTableCatalog(version: number | null): UseQueryResult<DropTableCatalogData> {
+  return useQuery({
+    queryKey: queryKeys.catalog.data('drop-table', version ?? 0),
+    queryFn: () => fetchDropTableCatalog(version!),
+    enabled: version !== null,
+    staleTime: Infinity,
+  });
+}
+
+export function useMonsterCatalog(version: number | null): UseQueryResult<MonsterCatalogData> {
+  return useQuery({
+    queryKey: queryKeys.catalog.data('monster', version ?? 0),
+    queryFn: () => fetchMonsterCatalog(version!),
     enabled: version !== null,
     staleTime: Infinity,
   });

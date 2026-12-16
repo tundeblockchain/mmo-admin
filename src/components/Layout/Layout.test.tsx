@@ -57,6 +57,18 @@ describe('Layout', () => {
       'href',
       '/catalog/resonance',
     );
+    expect(screen.getByRole('link', { name: 'Items' })).toHaveAttribute(
+      'href',
+      '/catalog/items',
+    );
+    expect(screen.getByRole('link', { name: 'Drop Tables' })).toHaveAttribute(
+      'href',
+      '/catalog/drop-tables',
+    );
+    expect(screen.getByRole('link', { name: 'Monsters' })).toHaveAttribute(
+      'href',
+      '/catalog/monsters',
+    );
   });
 
   it('highlights the active catalog section', () => {

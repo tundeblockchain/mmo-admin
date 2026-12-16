@@ -13,6 +13,9 @@ import type {
   ElementCatalogData,
   ResonanceCatalogData,
   CombatConstantsCatalogData,
+  ItemCatalogData,
+  DropTableCatalogData,
+  MonsterCatalogData,
   LatestVersions,
   PublishCatalogRequest,
   PublishedCatalogResponse,
@@ -55,6 +58,21 @@ export async function fetchResonanceCatalog(version: number): Promise<ResonanceC
 
 export async function fetchCombatConstantsCatalog(version: number): Promise<CombatConstantsCatalogData> {
   const response = await apiClient.get<CombatConstantsCatalogData>(`/catalog/combat-constants/v/${version}`);
+  return response.data;
+}
+
+export async function fetchItemCatalog(version: number): Promise<ItemCatalogData> {
+  const response = await apiClient.get<ItemCatalogData>(`/catalog/item/v/${version}`);
+  return response.data;
+}
+
+export async function fetchDropTableCatalog(version: number): Promise<DropTableCatalogData> {
+  const response = await apiClient.get<DropTableCatalogData>(`/catalog/drop-table/v/${version}`);
+  return response.data;
+}
+
+export async function fetchMonsterCatalog(version: number): Promise<MonsterCatalogData> {
+  const response = await apiClient.get<MonsterCatalogData>(`/catalog/monster/v/${version}`);
   return response.data;
 }
 

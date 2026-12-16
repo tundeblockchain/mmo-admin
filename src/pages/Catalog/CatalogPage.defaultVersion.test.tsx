@@ -12,6 +12,9 @@ const latestByType = {
   status: 1,
   element: 1,
   resonance: 1,
+  item: 1,
+  'drop-table': 1,
+  monster: 1,
 } as const;
 
 const publishedNameByType = {
@@ -21,6 +24,9 @@ const publishedNameByType = {
   status: 'Flame',
   element: 'Fire',
   resonance: 'Valor',
+  item: 'Iron Shard',
+  'drop-table': 'rustback_drops',
+  monster: 'Rustback Beetle',
 } as const;
 
 describe('Catalog pages default to the latest published version', () => {

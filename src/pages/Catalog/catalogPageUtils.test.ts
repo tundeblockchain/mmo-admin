@@ -35,6 +35,9 @@ describe('catalogDataByType', () => {
       element: undefined,
       resonance: undefined,
       'combat-constants': undefined,
+      item: undefined,
+      'drop-table': undefined,
+      monster: undefined,
     };
 
     expect(catalogDataByType('class', data)).toEqual([{ classId: 'vanguard' }]);
@@ -51,6 +54,9 @@ describe('emptyVersionSelections', () => {
       status: null,
       element: null,
       resonance: null,
+      item: null,
+      'drop-table': null,
+      monster: null,
     });
   });
 });
@@ -75,6 +81,9 @@ describe('resolveVersionSelections', () => {
       status: 4,
       element: null,
       resonance: null,
+      item: null,
+      'drop-table': null,
+      monster: null,
     });
   });
 });

@@ -7,6 +7,7 @@ import {
   type CatalogReadiness,
 } from './catalogDependents';
 import { entityKindLabel } from './catalogLabels';
+import { PUBLISHED_ITEM_DELETE_MESSAGE } from './catalogSchema';
 
 export type CatalogDeleteEvaluation =
   | { status: 'loading' }
@@ -24,7 +25,12 @@ export function evaluateCatalogDelete(options: {
   entityId: string;
   snapshot: CatalogEntriesSnapshot;
   ready: CatalogReadiness;
+  publishedItemIds?: ReadonlySet<string>;
 }): CatalogDeleteEvaluation {
+  if (options.catalogType === 'item' && options.publishedItemIds?.has(options.entityId)) {
+    return { status: 'last-entry', message: PUBLISHED_ITEM_DELETE_MESSAGE };
+  }
+
   if (options.catalogType === 'combat-constants') {
     return {
       status: 'last-entry',

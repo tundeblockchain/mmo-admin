@@ -1,17 +1,24 @@
 import {
   useClassCatalog,
   useCombatConstantsCatalog,
+  useDropTableCatalog,
   useElementCatalog,
+  useItemCatalog,
+  useMonsterCatalog,
   useResonanceCatalog,
   useSkillCatalog,
   useStatusCatalog,
 } from '../../hooks/useCatalogData';
 import type { DraftStore } from '../../hooks/draftStore';
 import { publishedVersionOrNull } from '../../lib/catalogVersions';
-import type { CatalogType } from '../../types/catalog';
+import type { CatalogType, DropTableDefinition, ItemDefinition } from '../../types/catalog';
 import { catalogDataByType, type VersionSelections } from './catalogPageUtils';
 
-export function useCatalogQueries(drafts: DraftStore, versions: VersionSelections) {
+export function useCatalogQueries(
+  drafts: DraftStore,
+  versions: VersionSelections,
+  latestByType: VersionSelections,
+) {
   const classQuery = useClassCatalog(
     publishedVersionOrNull(drafts.class?.sourceVersion ?? versions.class),
   );
@@ -32,6 +39,19 @@ export function useCatalogQueries(drafts: DraftStore, versions: VersionSelection
       drafts['combat-constants']?.sourceVersion ?? versions['combat-constants'],
     ),
   );
+  const itemQuery = useItemCatalog(
+    publishedVersionOrNull(drafts.item?.sourceVersion ?? versions.item),
+  );
+  const dropTableQuery = useDropTableCatalog(
+    publishedVersionOrNull(drafts['drop-table']?.sourceVersion ?? versions['drop-table']),
+  );
+  const monsterQuery = useMonsterCatalog(
+    publishedVersionOrNull(drafts.monster?.sourceVersion ?? versions.monster),
+  );
+  const latestItemQuery = useItemCatalog(publishedVersionOrNull(latestByType.item));
+  const latestDropTableQuery = useDropTableCatalog(
+    publishedVersionOrNull(latestByType['drop-table']),
+  );
 
   const catalogQueryData = {
     class: classQuery.data?.data,
@@ -40,6 +60,9 @@ export function useCatalogQueries(drafts: DraftStore, versions: VersionSelection
     element: elementQuery.data?.data,
     resonance: resonanceQuery.data?.data,
     'combat-constants': combatConstantsQuery.data?.data,
+    item: itemQuery.data?.data,
+    'drop-table': dropTableQuery.data?.data,
+    monster: monsterQuery.data?.data,
   };
 
   return {
@@ -49,7 +72,12 @@ export function useCatalogQueries(drafts: DraftStore, versions: VersionSelection
     elementQuery,
     resonanceQuery,
     combatConstantsQuery,
+    itemQuery,
+    dropTableQuery,
+    monsterQuery,
     catalogQueryData,
     originalDataFor: (type: CatalogType) => catalogDataByType(type, catalogQueryData),
+    latestPublishedItems: (latestItemQuery.data?.data ?? []) as ItemDefinition[],
+    latestPublishedDropTables: (latestDropTableQuery.data?.data ?? []) as DropTableDefinition[],
   };
 }

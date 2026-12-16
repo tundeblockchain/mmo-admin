@@ -2,7 +2,10 @@ import type { CatalogType } from '../../types/catalog';
 import {
   createDefaultClass,
   createDefaultCombatConstants,
+  createDefaultDropTable,
   createDefaultElement,
+  createDefaultItem,
+  createDefaultMonster,
   createDefaultResonance,
   createDefaultSkill,
   createDefaultStatus,
@@ -23,6 +26,12 @@ export function createDefaultEntry(catalogType: CatalogType): AddEntryEntity {
       return createDefaultElement();
     case 'resonance':
       return createDefaultResonance();
+    case 'item':
+      return createDefaultItem();
+    case 'drop-table':
+      return createDefaultDropTable();
+    case 'monster':
+      return createDefaultMonster();
     case 'combat-constants':
       return createDefaultCombatConstants();
   }

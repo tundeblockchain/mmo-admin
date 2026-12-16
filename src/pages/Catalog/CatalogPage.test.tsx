@@ -151,4 +151,16 @@ describe('CatalogPage', () => {
       expect(screen.getByText('Power Scaling')).toBeInTheDocument();
     });
   });
+
+  it('shows the loot publish-order hint on the items catalog', async () => {
+    const user = userEvent.setup();
+    renderCatalogApp();
+
+    await screen.findByLabelText(/Classes Version/);
+    await clickCatalogNav(user, 'Items');
+
+    expect(await screen.findByRole('heading', { name: 'Items', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/Publish order: items, then drop-tables, then monsters/)).toBeInTheDocument();
+    expect(await screen.findByText('Iron Shard')).toBeInTheDocument();
+  });
 });

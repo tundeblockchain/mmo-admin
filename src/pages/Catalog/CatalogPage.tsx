@@ -12,6 +12,7 @@ import {
   isUnknownCatalogSection,
 } from '../../lib/catalogRoutes';
 import { isPublishedVersion } from '../../lib/catalogVersions';
+import { PublishOrderHint } from '../../components/catalog/PublishOrderHint';
 import { CatalogTypeContent } from './CatalogTypeContent';
 import { CatalogWorkspaceDialogs } from './CatalogWorkspaceDialogs';
 import { useCatalogWorkspace } from './useCatalogWorkspace';
@@ -38,6 +39,7 @@ function CatalogWorkspacePage() {
       <Typography variant="h4" component="h1" gutterBottom>
         {catalogLabelForType(workspace.selectedType)}
       </Typography>
+      <PublishOrderHint catalogType={workspace.selectedType} />
 
       <ImportExportToolbar
         canPublishAll={importExport.canPublishAll}

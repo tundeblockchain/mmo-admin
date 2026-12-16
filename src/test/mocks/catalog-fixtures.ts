@@ -5,6 +5,9 @@ import type {
   ElementCatalogData,
   ResonanceCatalogData,
   CombatConstantsCatalogData,
+  ItemCatalogData,
+  DropTableCatalogData,
+  MonsterCatalogData,
 } from '../../types/catalog';
 
 export { mockClassCatalog, mockSkillCatalog } from './catalog-class-skill-fixtures';
@@ -18,6 +21,9 @@ export const mockVersionList: CatalogVersionList = {
     { catalogType: 'status', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
     { catalogType: 'element', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
     { catalogType: 'resonance', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
+    { catalogType: 'item', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
+    { catalogType: 'drop-table', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
+    { catalogType: 'monster', version: 1, status: 'published', publishedAt: '2024-06-01T00:00:00.000Z' },
   ],
 };
 
@@ -29,8 +35,71 @@ export const mockLatestVersions: LatestVersions = {
     status: 1,
     element: 1,
     resonance: 1,
+    item: 1,
+    'drop-table': 1,
+    monster: 1,
   },
   timestamp: '2024-06-15T10:30:00.000Z',
+};
+
+export const mockItemCatalog: ItemCatalogData = {
+  catalogType: 'item',
+  version: 1,
+  status: 'published',
+  createdAt: '2024-06-01T00:00:00.000Z',
+  createdBy: 'test-user',
+  data: [
+    {
+      id: 'iron_shard',
+      wireId: 1,
+      name: 'Iron Shard',
+      iconRef: 'icons/items/iron_shard.png',
+      stackSize: 99,
+      rarity: 'common',
+    },
+    {
+      id: 'copper_coil',
+      wireId: 2,
+      name: 'Copper Coil',
+      iconRef: 'icons/items/copper_coil.png',
+      stackSize: 50,
+      rarity: 'uncommon',
+    },
+  ],
+};
+
+export const mockDropTableCatalog: DropTableCatalogData = {
+  catalogType: 'drop-table',
+  version: 1,
+  status: 'published',
+  createdAt: '2024-06-01T00:00:00.000Z',
+  createdBy: 'test-user',
+  data: [
+    {
+      id: 'rustback_drops',
+      entries: [
+        { itemId: 'iron_shard', chance: 0.8, minQuantity: 1, maxQuantity: 3 },
+        { itemId: 'copper_coil', chance: 0.15, minQuantity: 1, maxQuantity: 1 },
+      ],
+    },
+  ],
+};
+
+export const mockMonsterCatalog: MonsterCatalogData = {
+  catalogType: 'monster',
+  version: 1,
+  status: 'published',
+  createdAt: '2024-06-01T00:00:00.000Z',
+  createdBy: 'test-user',
+  data: [
+    {
+      id: 'rustback_beetle',
+      name: 'Rustback Beetle',
+      dropTableId: 'rustback_drops',
+      xpReward: 25,
+      moneyReward: 5,
+    },
+  ],
 };
 
 export const mockStatusCatalog: StatusCatalogData = {
