@@ -9,8 +9,9 @@ import { useCatalogDependencySnapshot } from '../../hooks/useLatestCatalogEntrie
 import { publishedVersionOrNull } from '../../lib/catalogVersions';
 import { draftHasValidationErrors } from '../../lib/catalogValidation';
 import { supportsAddEntry } from '../../lib/addEntry';
-import type { CatalogType } from '../../types/catalog';
-import { latestVersionsByType } from './catalogPageUtils';
+import type { CatalogType, ItemDefinition } from '../../types/catalog';
+import { nextFreeWireId } from '../../lib/itemWireId';
+import { latestVersionsByType, lootFieldContext } from './catalogPageUtils';
 import { useCatalogQueries } from './useCatalogQueries';
 import { draftNoticeFlags, useCatalogWorkspaceUi } from './useCatalogWorkspaceUi';
 import { useCatalogWorkspaceActions } from './useCatalogWorkspaceActions';
@@ -40,7 +41,13 @@ export function useCatalogWorkspace() {
 
   const drafts = useDraftStore();
   const draft = drafts[selectedType];
-  const queries = useCatalogQueries(drafts, selection.selections);
+  const latestByType = latestVersionsByType(selection.latestQuery.data?.versions);
+  const queries = useCatalogQueries(
+    drafts,
+    selection.selections,
+    latestByType,
+    selection.latestQuery.isSuccess,
+  );
   const originalData = queries.originalDataFor(selectedType);
   const latestVersion = selection.latestFor(selectedType);
   const hasPublishedVersion = selection.hasPublishedVersion(selectedType);
@@ -72,6 +79,10 @@ export function useCatalogWorkspace() {
     draft,
     snapshot: dependencySnapshot.snapshot,
     ready: dependencySnapshot.ready,
+    publishedItemIds: queries.latestPublishedItemsReady
+      ? new Set(queries.latestPublishedItems.map((item) => item.id))
+      : undefined,
+    publishedItemsReady: queries.latestPublishedItemsReady,
     draftActions,
     ui,
   });
@@ -91,6 +102,13 @@ export function useCatalogWorkspace() {
   const showEmptyCatalog = selection.showEmptyCatalog(selectedType) && !draft;
   const existingIds =
     draft && selectedType !== 'combat-constants' ? collectEntityIds(draft.data, selectedType) : [];
+  const fieldContext = lootFieldContext({
+    publishedItems: queries.latestPublishedItems,
+    publishedDropTables: queries.latestPublishedDropTables,
+    publishedItemsReady: queries.latestPublishedItemsReady,
+    publishedDropTablesReady: queries.latestPublishedDropTablesReady,
+    siblingItems: selectedType === 'item' && draft ? (draft.data as ItemDefinition[]) : undefined,
+  });
 
   return {
     selectedType,
@@ -112,6 +130,9 @@ export function useCatalogWorkspace() {
     elementQuery: queries.elementQuery,
     resonanceQuery: queries.resonanceQuery,
     combatConstantsQuery: queries.combatConstantsQuery,
+    itemQuery: queries.itemQuery,
+    dropTableQuery: queries.dropTableQuery,
+    monsterQuery: queries.monsterQuery,
     publishCatalog: actions.publishCatalog,
     allVersions: selection.allVersions,
     currentVersion,
@@ -126,11 +147,22 @@ export function useCatalogWorkspace() {
       dismissedRestoreNoticeId: ui.dismissedRestoreNoticeId,
       dismissedStaleWarningId: ui.dismissedStaleWarningId,
     }),
-    hasValidationErrors: draft ? draftHasValidationErrors(draft.data, selectedType) : false,
+    hasValidationErrors: draft
+      ? draftHasValidationErrors(draft.data, selectedType, fieldContext)
+      : false,
+    addEntryFieldContext: fieldContext,
     canPublish: actions.canPublish,
     originalData: originalData ?? emptyOriginalData(selectedType),
     catalogQueryData: queries.catalogQueryData,
-    latestByType: latestVersionsByType(selection.latestQuery.data?.versions),
+    latestByType,
+    latestPublishedItems: queries.latestPublishedItems,
+    latestPublishedDropTables: queries.latestPublishedDropTables,
+    latestPublishedItemsReady: queries.latestPublishedItemsReady,
+    latestPublishedDropTablesReady: queries.latestPublishedDropTablesReady,
+    nextItemWireId: nextFreeWireId(
+      selectedType === 'item' && draft ? (draft.data as ItemDefinition[]) : [],
+      queries.latestPublishedItems,
+    ),
     draftActions,
     handleVersionChange,
     handleSelectEntity: (id: string, index: number) => {

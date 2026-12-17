@@ -4,7 +4,10 @@ export type CatalogType =
   | 'combat-constants'
   | 'status'
   | 'element'
-  | 'resonance';
+  | 'resonance'
+  | 'item'
+  | 'drop-table'
+  | 'monster';
 
 export interface CatalogVersionSummary {
   catalogType: CatalogType;

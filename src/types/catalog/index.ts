@@ -45,6 +45,15 @@ export type {
   CombatConstantsData,
   CombatConstantsCatalogData,
 } from './combat';
+export type { ItemRarity, ItemId, ItemDefinition, ItemCatalogData } from './item';
+export { ITEM_RARITIES } from './item';
+export type {
+  DropTableId,
+  DropTableEntry,
+  DropTableDefinition,
+  DropTableCatalogData,
+} from './dropTable';
+export type { MonsterId, MonsterDefinition, MonsterCatalogData } from './monster';
 
 import type { ClassCatalogData, ClassDefinition } from './class';
 import type { SkillCatalogData, SkillDefinition } from './skill';
@@ -52,6 +61,9 @@ import type { StatusCatalogData, StatusDefinition } from './status';
 import type { ElementCatalogData, ElementDefinition } from './element';
 import type { ResonanceCatalogData, ResonanceDefinition } from './resonance';
 import type { CombatConstantsCatalogData, CombatConstantsData } from './combat';
+import type { ItemCatalogData, ItemDefinition } from './item';
+import type { DropTableCatalogData, DropTableDefinition } from './dropTable';
+import type { MonsterCatalogData, MonsterDefinition } from './monster';
 import type { CatalogType } from './common';
 
 export type AnyCatalogData =
@@ -60,7 +72,10 @@ export type AnyCatalogData =
   | StatusCatalogData
   | ElementCatalogData
   | ResonanceCatalogData
-  | CombatConstantsCatalogData;
+  | CombatConstantsCatalogData
+  | ItemCatalogData
+  | DropTableCatalogData
+  | MonsterCatalogData;
 
 export type CatalogEntityData =
   | ClassDefinition[]
@@ -68,7 +83,10 @@ export type CatalogEntityData =
   | StatusDefinition[]
   | ElementDefinition[]
   | ResonanceDefinition[]
-  | CombatConstantsData;
+  | CombatConstantsData
+  | ItemDefinition[]
+  | DropTableDefinition[]
+  | MonsterDefinition[];
 
 export interface PublishCatalogRequest {
   data: CatalogEntityData;

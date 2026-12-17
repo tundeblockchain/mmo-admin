@@ -17,6 +17,9 @@ const CATALOG_TYPE_LABELS: Record<CatalogType, string> = {
   status: 'Statuses',
   element: 'Elements',
   resonance: 'Resonance',
+  item: 'Items',
+  'drop-table': 'Drop Tables',
+  monster: 'Monsters',
 };
 
 interface VersionPickerProps {

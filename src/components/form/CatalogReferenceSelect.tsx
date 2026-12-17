@@ -25,6 +25,7 @@ interface CatalogReferenceSelectProps {
   onChange: (value: string) => void;
   includeEmpty?: boolean;
   emptyLabel?: string;
+  includeDraft?: boolean;
   error?: boolean;
   helperText?: string;
 }
@@ -37,10 +38,11 @@ export function CatalogReferenceSelect({
   onChange,
   includeEmpty = false,
   emptyLabel,
+  includeDraft = true,
   error = false,
   helperText,
 }: CatalogReferenceSelectProps) {
-  const { options, isLoading, isEmpty } = useCatalogOptions(catalogType);
+  const { options, isLoading, isEmpty } = useCatalogOptions(catalogType, { includeDraft });
   const selectOptions = isEmpty ? [] : optionsWithCurrentValue(options, value);
   const selectValue = isEmpty ? '' : value;
   const showEmptyOption = includeEmpty || selectValue === '' || isEmpty;

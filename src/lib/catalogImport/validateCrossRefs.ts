@@ -10,6 +10,8 @@ export function collectCrossRefErrors(bundle: CatalogBundle): FieldError[] {
   const resonanceIds = new Set((bundle.resonance ?? []).map((entry) => entry.resonanceId));
   const elementIds = new Set((bundle.element ?? []).map((entry) => entry.elementId));
   const statusIds = new Set((bundle.status ?? []).map((entry) => entry.statusId));
+  const itemIds = new Set((bundle.item ?? []).map((entry) => entry.id));
+  const dropTableIds = new Set((bundle['drop-table'] ?? []).map((entry) => entry.id));
 
   (bundle.class ?? []).forEach((entry, index) => {
     validateClassRefs(entry, index, resonanceIds, errors);
@@ -19,6 +21,18 @@ export function collectCrossRefErrors(bundle: CatalogBundle): FieldError[] {
   });
   (bundle.element ?? []).forEach((element, index) => {
     validateElementRefs(element, index, elementIds, errors);
+  });
+  (bundle['drop-table'] ?? []).forEach((table, tableIndex) => {
+    table.entries.forEach((entry, entryIndex) => {
+      if (itemIds.size > 0 && !itemIds.has(entry.itemId)) {
+        pushError(errors, `drop-table.${tableIndex}.entries.${entryIndex}.itemId`, UNKNOWN_REF_ERROR);
+      }
+    });
+  });
+  (bundle.monster ?? []).forEach((monster, index) => {
+    if (dropTableIds.size > 0 && !dropTableIds.has(monster.dropTableId)) {
+      pushError(errors, `monster.${index}.dropTableId`, UNKNOWN_REF_ERROR);
+    }
   });
 
   return errors;
@@ -80,7 +94,7 @@ function validateElementRefs(
 
 export function entityIdsForType(
   bundle: CatalogBundle,
-  catalogType: 'class' | 'skill' | 'status' | 'element' | 'resonance',
+  catalogType: 'class' | 'skill' | 'status' | 'element' | 'resonance' | 'item' | 'drop-table' | 'monster',
 ): string[] {
   const data = bundle[catalogType];
   if (!data) {

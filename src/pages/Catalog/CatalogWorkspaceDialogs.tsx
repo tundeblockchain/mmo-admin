@@ -30,6 +30,10 @@ export function CatalogWorkspaceDialogs({
         open={workspace.addDialogOpen}
         catalogType={workspace.selectedType}
         existingIds={workspace.existingIds}
+        fieldContext={workspace.addEntryFieldContext}
+        initialOverrides={
+          workspace.selectedType === 'item' ? { wireId: workspace.nextItemWireId } : undefined
+        }
         onClose={workspace.handleCloseAdd}
         onSubmit={workspace.draftActions.handleAddEntity}
       />

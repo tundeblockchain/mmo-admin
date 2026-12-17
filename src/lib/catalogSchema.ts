@@ -91,6 +91,13 @@ export const SKILL_CONDITIONS = [
 
 export const STATUS_CATEGORIES = ['buff', 'debuff', 'dot', 'hot', 'control'] as const;
 
+export { ITEM_RARITIES } from '../types/catalog/item';
+export const MIN_ITEM_WIRE_ID = 1;
+export const MAX_ITEM_WIRE_ID = 2147483647;
+
+export const LOOT_PUBLISH_ORDER_HINT =
+  'Publish order: items, then drop-tables, then monsters. Cross-references are checked against the latest published catalogs.';
+
 export const INTEGER_ERROR = 'Must be an integer';
 export const NUMBER_ERROR = 'Must be a number';
 export const REQUIRED_ERROR = 'This field is required';
@@ -102,6 +109,16 @@ export const BOOLEAN_ERROR = 'Must be a boolean';
 export const ARRAY_ERROR = 'Must be an array';
 export const OBJECT_ERROR = 'Must be an object';
 export const UNKNOWN_REF_ERROR = 'Referenced id does not exist';
+export const MIN_1_INTEGER_ERROR = 'Must be an integer of at least 1';
+export const MIN_0_INTEGER_ERROR = 'Must be an integer of at least 0';
+export const MAX_LT_MIN_ERROR = 'Must be greater than or equal to min quantity';
+export const WIRE_ID_RANGE_ERROR = `Must be an integer from 1 to ${MAX_ITEM_WIRE_ID}`;
+export const WIRE_ID_DUPLICATE_ERROR = 'wireId must be unique in this catalog';
+export const WIRE_ID_REUSED_ERROR = 'This wireId is already published on another item';
+export const WIRE_ID_LOCKED_ERROR = 'Published wireId cannot be changed';
+export const PUBLISHED_ITEM_DELETE_MESSAGE = 'Published items cannot be removed';
+export const PUBLISHED_ITEM_ID_LOCKED_HELPER = 'Published item ID cannot be changed.';
+export const PUBLISHED_ITEMS_LOADING_ERROR = 'Latest published items have not loaded yet.';
 export const EMPTY_CATALOG_JSON_ERROR = 'Catalog JSON must include at least one catalog type';
 export const EMPTY_LIST_PUBLISH_MESSAGE =
   'Empty list arrays cannot be published. The server returns 400.';

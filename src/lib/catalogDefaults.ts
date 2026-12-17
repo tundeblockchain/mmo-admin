@@ -1,9 +1,12 @@
 import type {
   ClassDefinition,
   CombatConstantsData,
+  DropTableDefinition,
   SkillDefinition,
   StatusDefinition,
   ElementDefinition,
+  ItemDefinition,
+  MonsterDefinition,
   ResonanceDefinition,
 } from '../types/catalog';
 
@@ -90,6 +93,34 @@ export function createDefaultResonance(): ResonanceDefinition {
     displayName: 'New Resonance',
     description: '',
     partyBonus: [{ stat: 'hp', bonusPercent: 0.1 }],
+  };
+}
+
+export function createDefaultItem(wireId = 1): ItemDefinition {
+  return {
+    id: '',
+    wireId,
+    name: 'New Item',
+    iconRef: '',
+    stackSize: 1,
+    rarity: 'common',
+  };
+}
+
+export function createDefaultDropTable(): DropTableDefinition {
+  return {
+    id: '',
+    entries: [],
+  };
+}
+
+export function createDefaultMonster(): MonsterDefinition {
+  return {
+    id: '',
+    name: 'New Monster',
+    dropTableId: '',
+    xpReward: 0,
+    moneyReward: 0,
   };
 }
 

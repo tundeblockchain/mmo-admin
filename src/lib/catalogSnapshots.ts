@@ -11,16 +11,14 @@ export interface PublishedCatalogSource<T> {
 }
 
 export type PublishedCatalogSources = {
-  [Type in ListCatalogType]: PublishedCatalogSource<NonNullable<CatalogEntriesSnapshot[Type]>[number]>;
+  [Type in ListCatalogType]: PublishedCatalogSource<
+    NonNullable<CatalogEntriesSnapshot[Type]>[number]
+  >;
 };
 
-export interface DraftCatalogSources {
-  class?: { data: CatalogEntityData } | null;
-  skill?: { data: CatalogEntityData } | null;
-  status?: { data: CatalogEntityData } | null;
-  element?: { data: CatalogEntityData } | null;
-  resonance?: { data: CatalogEntityData } | null;
-}
+export type DraftCatalogSources = {
+  [Type in ListCatalogType]?: { data: CatalogEntityData } | null;
+};
 
 export function publishedListSource<T>(
   latestLoaded: boolean,
@@ -62,6 +60,9 @@ export function mergeDraftAndPublished(
   const statusSource = mergeCatalogSource(drafts.status?.data, published.status);
   const elementSource = mergeCatalogSource(drafts.element?.data, published.element);
   const resonanceSource = mergeCatalogSource(drafts.resonance?.data, published.resonance);
+  const itemSource = mergeCatalogSource(drafts.item?.data, published.item);
+  const dropTableSource = mergeCatalogSource(drafts['drop-table']?.data, published['drop-table']);
+  const monsterSource = mergeCatalogSource(drafts.monster?.data, published.monster);
 
   return {
     snapshot: {
@@ -70,6 +71,9 @@ export function mergeDraftAndPublished(
       status: statusSource.entries,
       element: elementSource.entries,
       resonance: resonanceSource.entries,
+      item: itemSource.entries,
+      'drop-table': dropTableSource.entries,
+      monster: monsterSource.entries,
     },
     ready: {
       class: classSource.ready,
@@ -77,6 +81,9 @@ export function mergeDraftAndPublished(
       status: statusSource.ready,
       element: elementSource.ready,
       resonance: resonanceSource.ready,
+      item: itemSource.ready,
+      'drop-table': dropTableSource.ready,
+      monster: monsterSource.ready,
     },
   };
 }

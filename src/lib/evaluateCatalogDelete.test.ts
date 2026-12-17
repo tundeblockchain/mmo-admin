@@ -4,6 +4,7 @@ import {
   evaluateCatalogDelete,
   lastEntryDeleteMessage,
 } from './evaluateCatalogDelete';
+import { PUBLISHED_ITEM_DELETE_MESSAGE } from './catalogSchema';
 import type { CatalogReadiness } from './catalogDependents';
 
 const ready: CatalogReadiness = {
@@ -12,6 +13,9 @@ const ready: CatalogReadiness = {
   status: true,
   element: true,
   resonance: true,
+  item: true,
+  'drop-table': true,
+  monster: true,
 };
 
 const snapshot = {
@@ -90,5 +94,34 @@ describe('evaluateCatalogDelete', () => {
         ready,
       }),
     ).toEqual({ status: 'confirm' });
+  });
+
+  it('waits to evaluate item deletes until published items have loaded', () => {
+    expect(
+      evaluateCatalogDelete({
+        catalogType: 'item',
+        draftLength: 2,
+        entityId: 'draft_only',
+        snapshot: {},
+        ready,
+        publishedItemsReady: false,
+      }),
+    ).toEqual({ status: 'loading' });
+  });
+
+  it('blocks deleting an item that exists in the latest published catalog', () => {
+    expect(
+      evaluateCatalogDelete({
+        catalogType: 'item',
+        draftLength: 2,
+        entityId: 'iron_shard',
+        snapshot: {},
+        ready,
+        publishedItemIds: new Set(['iron_shard']),
+      }),
+    ).toEqual({
+      status: 'last-entry',
+      message: PUBLISHED_ITEM_DELETE_MESSAGE,
+    });
   });
 });

@@ -3,7 +3,10 @@ import type {
   CatalogType,
   ClassDefinition,
   CombatConstantsData,
+  DropTableDefinition,
   ElementDefinition,
+  ItemDefinition,
+  MonsterDefinition,
   ResonanceDefinition,
   SkillDefinition,
   StatusDefinition,
@@ -15,6 +18,9 @@ export type AddEntryEntity =
   | StatusDefinition
   | ElementDefinition
   | ResonanceDefinition
+  | ItemDefinition
+  | DropTableDefinition
+  | MonsterDefinition
   | CombatConstantsData;
 
 export type AddEntryValue = string | number | boolean | string[];
@@ -45,6 +51,7 @@ export interface SelectAddEntryField extends AddEntryFieldBase {
 export interface CatalogSelectAddEntryField extends AddEntryFieldBase {
   kind: 'catalog-select';
   catalogType: CatalogReferenceType;
+  includeDraft?: boolean;
 }
 
 export interface BooleanAddEntryField extends AddEntryFieldBase {

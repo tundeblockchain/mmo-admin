@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HEX_COLOR_ERROR, INTEGER_ERROR } from '../catalogSchema';
+import { HEX_COLOR_ERROR, INTEGER_ERROR, WIRE_ID_REUSED_ERROR } from '../catalogSchema';
+import { createDefaultItem } from '../catalogDefaults';
 import { initialAddEntryValues } from './buildAddEntry';
 import { validateAddEntryValues } from './validateAddEntry';
 
@@ -32,5 +33,21 @@ describe('validateAddEntryValues', () => {
     values.color = 'orange';
 
     expect(validateAddEntryValues('element', values, []).color).toBe(HEX_COLOR_ERROR);
+  });
+
+  it('rejects an add-item wireId already published on another item', () => {
+    const values = initialAddEntryValues('item');
+    values.id = 'copper_coil';
+    values.wireId = 1;
+    values.name = 'Copper Coil';
+    values.iconRef = 'copper.png';
+
+    expect(
+      validateAddEntryValues('item', values, [], {
+        publishedItems: [
+          { ...createDefaultItem(), id: 'iron_shard', name: 'Iron Shard', iconRef: 'iron.png' },
+        ],
+      }).wireId,
+    ).toBe(WIRE_ID_REUSED_ERROR);
   });
 });

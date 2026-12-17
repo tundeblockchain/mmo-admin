@@ -4,6 +4,11 @@ import { isRecord, pushError, readOptionalString } from './parseHelpers';
 import { parseClassDefinition } from './parseClass';
 import { parseCombatConstants } from './parseCombat';
 import { parseElementDefinition, parseResonanceDefinition, parseStatusDefinition } from './parseEntities';
+import {
+  parseDropTableDefinition,
+  parseItemDefinition,
+  parseMonsterDefinition,
+} from './parseLoot';
 import { parseSkillDefinition } from './parseSkillCore';
 import type { BundleParseResult, CatalogBundle, FieldError } from './types';
 import { BUNDLE_LIST_TYPES } from './types';
@@ -14,6 +19,9 @@ const LIST_PARSERS = {
   status: parseStatusDefinition,
   element: parseElementDefinition,
   resonance: parseResonanceDefinition,
+  item: parseItemDefinition,
+  'drop-table': parseDropTableDefinition,
+  monster: parseMonsterDefinition,
 } as const;
 
 export function parseCatalogJson(raw: string): BundleParseResult {

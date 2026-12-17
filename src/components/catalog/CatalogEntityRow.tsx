@@ -12,6 +12,8 @@ interface CatalogEntityRowProps<T> {
   untitledLabel: string;
   onSelect: (id: string, index: number) => void;
   onRequestDelete?: (id: string, index: number, displayName: string) => void;
+  canDelete?: (item: T) => boolean;
+  deleteDisabledLabel?: string;
   renderSecondary?: (item: T) => ReactNode;
   renderMeta?: (item: T) => ReactNode;
   renderLeading?: (item: T) => ReactNode;
@@ -27,12 +29,15 @@ export function CatalogEntityRow<T>({
   untitledLabel,
   onSelect,
   onRequestDelete,
+  canDelete,
+  deleteDisabledLabel = 'Cannot delete this entry',
   renderSecondary,
   renderMeta,
   renderLeading,
 }: CatalogEntityRowProps<T>) {
   const id = getId(item);
   const displayName = getDisplayName(item);
+  const deleteAllowed = canDelete?.(item) ?? true;
 
   return (
     <ListItem
@@ -42,7 +47,12 @@ export function CatalogEntityRow<T>({
         onRequestDelete ? (
           <IconButton
             edge="end"
-            aria-label={`Delete ${displayName || id || untitledLabel}`}
+            aria-label={
+              deleteAllowed
+                ? `Delete ${displayName || id || untitledLabel}`
+                : deleteDisabledLabel
+            }
+            disabled={!deleteAllowed}
             onClick={() => onRequestDelete(id, index, displayName)}
           >
             <DeleteIcon />

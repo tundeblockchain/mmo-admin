@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, userEvent, waitFor } from '../../test/test-utils';
 import { createDraft } from '../../hooks/useDraftCatalog';
 import { mockEmptyCatalogApi } from '../../test/emptyCatalogTestUtils';
-import { mockClassCatalog } from '../../test/mocks/catalog-fixtures';
+import { mockClassCatalog, mockItemCatalog } from '../../test/mocks/catalog-fixtures';
 import { CatalogReferenceSelect } from './CatalogReferenceSelect';
 
 function renderClassSelect(value = '') {
@@ -79,5 +79,36 @@ describe('CatalogReferenceSelect', () => {
       expect(field).toHaveTextContent('Select…');
     });
     expect(screen.getByText('Class', { selector: 'label' })).toHaveAttribute('data-shrink', 'true');
+  });
+
+  it('lists only published items when includeDraft is false', async () => {
+    createDraft('item', 1, [
+      { ...mockItemCatalog.data[0], name: 'Draft Iron' },
+      {
+        id: 'draft_only',
+        wireId: 9,
+        name: 'Draft Only',
+        iconRef: 'x.png',
+        stackSize: 1,
+        rarity: 'common',
+      },
+    ]);
+
+    const user = userEvent.setup();
+    render(
+      <CatalogReferenceSelect
+        catalogType="item"
+        label="Item"
+        labelId="item-options-label"
+        value=""
+        onChange={vi.fn()}
+        includeDraft={false}
+      />,
+    );
+
+    await user.click(await screen.findByRole('combobox', { name: 'Item' }));
+    expect(await screen.findByRole('option', { name: 'Iron Shard' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Draft Only' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Draft Iron' })).not.toBeInTheDocument();
   });
 });

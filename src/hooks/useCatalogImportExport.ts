@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CatalogEntityData, CatalogType } from '../types/catalog';
+import type { CatalogEntityData, CatalogType, ItemDefinition } from '../types/catalog';
 import {
   applyCatalogImport,
   buildCatalogBundle,
@@ -20,11 +20,15 @@ import { useAccount } from './useAccount';
 interface UseCatalogImportExportOptions {
   published: Partial<Record<CatalogType, CatalogEntityData | undefined>>;
   latestVersions: Partial<Record<CatalogType, number | null>>;
+  publishedItems?: readonly ItemDefinition[];
+  publishedItemsReady?: boolean;
 }
 
 export function useCatalogImportExport({
   published,
   latestVersions,
+  publishedItems = [],
+  publishedItemsReady = true,
 }: UseCatalogImportExportOptions) {
   const drafts = useDraftStore();
   const account = useAccount();
@@ -66,7 +70,10 @@ export function useCatalogImportExport({
     },
     closePublishAll: () => setPublishAllOpen(false),
     handleImportFile: async (file: File) => {
-      const result = validateCatalogJson(await readTextFile(file));
+      const result = validateCatalogJson(await readTextFile(file), {
+        publishedItems: publishedItemsReady ? publishedItems : undefined,
+        publishedItemsReady,
+      });
       if (!result.ok) {
         setImportApplied(null);
         setImportErrors(result.errors);
@@ -93,6 +100,10 @@ export function useCatalogImportExport({
           releaseNotes: releaseNotes || undefined,
         })),
         (catalogType, request) => publishCatalog.publish({ catalogType, request }),
+        {
+          publishedItems,
+          publishedItemsReady,
+        },
       );
       results.forEach((result) => {
         if (result.status === 'published') {

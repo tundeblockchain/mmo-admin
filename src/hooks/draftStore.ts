@@ -20,14 +20,11 @@ export interface DraftState {
 export type DraftStore = Record<CatalogType, DraftState | null>;
 
 export function emptyDraftStore(): DraftStore {
-  return {
-    class: null,
-    skill: null,
-    'combat-constants': null,
-    status: null,
-    element: null,
-    resonance: null,
-  };
+  const store = {} as DraftStore;
+  for (const catalogType of CATALOG_TYPES) {
+    store[catalogType] = null;
+  }
+  return store;
 }
 
 let draftStore: DraftStore = emptyDraftStore();

@@ -13,6 +13,9 @@ export const CATALOG_SECTIONS: readonly CatalogSection[] = [
   { type: 'status', slug: 'statuses', label: 'Statuses' },
   { type: 'element', slug: 'elements', label: 'Elements' },
   { type: 'resonance', slug: 'resonance', label: 'Resonance' },
+  { type: 'item', slug: 'items', label: 'Items' },
+  { type: 'drop-table', slug: 'drop-tables', label: 'Drop Tables' },
+  { type: 'monster', slug: 'monsters', label: 'Monsters' },
 ];
 
 export const CATALOG_INDEX_PATH = '/catalog';

@@ -10,6 +10,9 @@ export const CATALOG_TYPES: readonly CatalogType[] = [
   'status',
   'element',
   'resonance',
+  'item',
+  'drop-table',
+  'monster',
 ] as const;
 
 export function draftStorageKey(catalogType: CatalogType, sourceVersion: number): string {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   catalogDataByType,
   emptyVersionSelections,
+  latestCatalogReady,
   resolveVersionSelections,
   selectByIndexOrId,
 } from './catalogPageUtils';
@@ -11,6 +12,15 @@ const items = [
   { id: 'a', name: 'Alpha' },
   { id: 'b', name: 'Beta' },
 ];
+
+describe('latestCatalogReady', () => {
+  it('is not ready until versions have loaded', () => {
+    expect(latestCatalogReady(false, null, false)).toBe(false);
+    expect(latestCatalogReady(true, null, false)).toBe(true);
+    expect(latestCatalogReady(true, 3, false)).toBe(false);
+    expect(latestCatalogReady(true, 3, true)).toBe(true);
+  });
+});
 
 describe('selectByIndexOrId', () => {
   it('returns null when the list is missing', () => {
@@ -35,6 +45,9 @@ describe('catalogDataByType', () => {
       element: undefined,
       resonance: undefined,
       'combat-constants': undefined,
+      item: undefined,
+      'drop-table': undefined,
+      monster: undefined,
     };
 
     expect(catalogDataByType('class', data)).toEqual([{ classId: 'vanguard' }]);
@@ -51,6 +64,9 @@ describe('emptyVersionSelections', () => {
       status: null,
       element: null,
       resonance: null,
+      item: null,
+      'drop-table': null,
+      monster: null,
     });
   });
 });
@@ -75,6 +91,9 @@ describe('resolveVersionSelections', () => {
       status: 4,
       element: null,
       resonance: null,
+      item: null,
+      'drop-table': null,
+      monster: null,
     });
   });
 });

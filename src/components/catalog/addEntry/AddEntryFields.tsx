@@ -45,6 +45,7 @@ function AddEntryFieldControl({
         labelId={`add-entry-${field.key}-label`}
         value={typeof value === 'string' ? value : ''}
         onChange={(next) => onChange(field.key, next)}
+        includeDraft={field.includeDraft}
         error={error !== undefined}
         helperText={error}
       />

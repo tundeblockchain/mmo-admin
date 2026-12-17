@@ -1,5 +1,10 @@
 import { Dialog, DialogContent, DialogTitle } from '@mui/material';
-import { getAddEntryConfig, type AddEntryEntity } from '../../../lib/addEntry';
+import {
+  getAddEntryConfig,
+  type AddEntryEntity,
+  type AddEntryValues,
+} from '../../../lib/addEntry';
+import type { CatalogFieldContext } from '../../../lib/catalogValidation';
 import type { CatalogType } from '../../../types/catalog';
 import { AddEntryForm } from './AddEntryForm';
 
@@ -7,6 +12,8 @@ interface AddEntryDialogProps {
   open: boolean;
   catalogType: CatalogType;
   existingIds: string[];
+  initialOverrides?: AddEntryValues;
+  fieldContext?: CatalogFieldContext;
   onClose: () => void;
   onSubmit: (entry: AddEntryEntity) => void;
 }
@@ -15,6 +22,8 @@ export function AddEntryDialog({
   open,
   catalogType,
   existingIds,
+  initialOverrides,
+  fieldContext,
   onClose,
   onSubmit,
 }: AddEntryDialogProps) {
@@ -36,6 +45,8 @@ export function AddEntryDialog({
             key={`${catalogType}-${String(open)}`}
             catalogType={catalogType}
             existingIds={existingIds}
+            initialOverrides={initialOverrides}
+            fieldContext={fieldContext}
             onCancel={onClose}
             onSubmit={(entry) => {
               onSubmit(entry);

@@ -3,7 +3,10 @@ import type {
   CatalogType,
   ClassDefinition,
   CombatConstantsData,
+  DropTableDefinition,
   ElementDefinition,
+  ItemDefinition,
+  MonsterDefinition,
   ResonanceDefinition,
   SkillDefinition,
   StatusDefinition,
@@ -21,6 +24,9 @@ export interface CatalogBundle {
   status?: StatusDefinition[];
   element?: ElementDefinition[];
   resonance?: ResonanceDefinition[];
+  item?: ItemDefinition[];
+  'drop-table'?: DropTableDefinition[];
+  monster?: MonsterDefinition[];
   'combat-constants'?: CombatConstantsData;
 }
 
@@ -49,4 +55,7 @@ export const BUNDLE_LIST_TYPES = [
   'status',
   'element',
   'resonance',
+  'item',
+  'drop-table',
+  'monster',
 ] as const satisfies readonly CatalogType[];

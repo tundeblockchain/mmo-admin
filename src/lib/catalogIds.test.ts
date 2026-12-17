@@ -39,6 +39,9 @@ describe('catalogIds', () => {
     expect(getEntityId({ elementId: 'fire' }, 'element')).toBe('fire');
     expect(getEntityId({ resonanceId: 'valor' }, 'resonance')).toBe('valor');
     expect(getEntityId({}, 'combat-constants')).toBe('combat-constants');
+    expect(getEntityId({ id: 'iron_shard' }, 'item')).toBe('iron_shard');
+    expect(getEntityId({ id: 'rustback_drops' }, 'drop-table')).toBe('rustback_drops');
+    expect(getEntityId({ id: 'rustback_beetle' }, 'monster')).toBe('rustback_beetle');
   });
 
   it('returns field labels matching existing types', () => {
@@ -47,6 +50,9 @@ describe('catalogIds', () => {
     expect(getIdFieldLabel('status')).toBe('Status ID');
     expect(getIdFieldLabel('element')).toBe('Element ID');
     expect(getIdFieldLabel('resonance')).toBe('Resonance ID');
+    expect(getIdFieldLabel('item')).toBe('Item ID');
+    expect(getIdFieldLabel('drop-table')).toBe('Drop Table ID');
+    expect(getIdFieldLabel('monster')).toBe('Monster ID');
   });
 
   it('rejects empty ids', () => {

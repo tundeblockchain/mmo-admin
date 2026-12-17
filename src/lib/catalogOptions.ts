@@ -23,12 +23,23 @@ export function catalogEntities(data: CatalogEntityData | undefined): unknown[] 
   return data;
 }
 
+function entityName(entity: unknown): string | null {
+  if (typeof entity !== 'object' || entity === null) {
+    return null;
+  }
+  if ('displayName' in entity && typeof entity.displayName === 'string') {
+    return entity.displayName;
+  }
+  if ('name' in entity && typeof entity.name === 'string') {
+    return entity.name;
+  }
+  return null;
+}
+
 function entityLabel(entity: unknown, catalogType: CatalogReferenceType): string {
-  if (typeof entity === 'object' && entity !== null && 'displayName' in entity) {
-    const displayName = entity.displayName;
-    if (typeof displayName === 'string' && displayName.trim() !== '') {
-      return displayName;
-    }
+  const name = entityName(entity);
+  if (name !== null && name.trim() !== '') {
+    return name;
   }
   return getEntityId(entity, catalogType);
 }

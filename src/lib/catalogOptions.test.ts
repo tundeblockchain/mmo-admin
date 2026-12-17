@@ -62,6 +62,16 @@ describe('mergeCatalogOptions', () => {
     ]);
   });
 
+  it('uses the name field for item options', () => {
+    expect(
+      mergeCatalogOptions(
+        'item',
+        [{ id: 'iron_shard', wireId: 1, name: 'Iron Shard', iconRef: '', stackSize: 1, rarity: 'common' }],
+        [],
+      ),
+    ).toEqual([{ id: 'iron_shard', label: 'Iron Shard' }]);
+  });
+
   it('skips blank ids and falls back to the entity id when the name is empty', () => {
     expect(
       mergeCatalogOptions(
@@ -92,6 +102,10 @@ describe('catalog option helpers', () => {
   it('builds the empty-state copy and catalog href', () => {
     expect(catalogReferenceEmptyMessage('class')).toBe('Add a class first.');
     expect(catalogReferenceEmptyMessage('element')).toBe('Add an element first.');
+    expect(catalogReferenceEmptyMessage('item')).toBe('Add an item first.');
+    expect(catalogReferenceEmptyMessage('drop-table')).toBe('Add a drop table first.');
     expect(catalogReferenceHref('class')).toBe('/catalog/classes');
+    expect(catalogReferenceHref('item')).toBe('/catalog/items');
+    expect(catalogReferenceHref('drop-table')).toBe('/catalog/drop-tables');
   });
 });

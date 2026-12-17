@@ -13,6 +13,10 @@ export function getEntityId(entity: unknown, catalogType: CatalogType): string {
       return String(record.elementId ?? '');
     case 'resonance':
       return String(record.resonanceId ?? '');
+    case 'item':
+    case 'drop-table':
+    case 'monster':
+      return String(record.id ?? '');
     case 'combat-constants':
       return 'combat-constants';
   }
@@ -30,6 +34,12 @@ export function getIdFieldLabel(catalogType: CatalogType): string {
       return 'Element ID';
     case 'resonance':
       return 'Resonance ID';
+    case 'item':
+      return 'Item ID';
+    case 'drop-table':
+      return 'Drop Table ID';
+    case 'monster':
+      return 'Monster ID';
     case 'combat-constants':
       return 'Combat Constants';
   }

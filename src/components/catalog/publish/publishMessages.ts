@@ -1,3 +1,4 @@
+import { isLootCatalogPublishError } from '../../../lib/catalogPublishErrors';
 import {
   ADMIN_ACCESS_REQUIRED_MESSAGE,
   AdminForbiddenError,
@@ -36,6 +37,9 @@ export function publishFailureMessage(
   }
 
   if (isBadRequestError || (error instanceof ApiError && error.status === 400)) {
+    if (isLootCatalogPublishError(error.message)) {
+      return error.message;
+    }
     return BAD_REQUEST_PUBLISH_MESSAGE;
   }
 
