@@ -10,6 +10,7 @@ export const ITEM_RARITIES = [
 
 export type ItemRarity = (typeof ITEM_RARITIES)[number];
 
+/** Mirrors MMO-Infrastructure `lib/game-metadata/models/item.ts` (main ffc67b9). */
 export const WEAPON_TYPES = ['none', '1h', '2h'] as const;
 
 export type WeaponType = (typeof WEAPON_TYPES)[number];

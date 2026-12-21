@@ -1,13 +1,13 @@
 import {
-  DISPLACEMENT_KINDS,
   ENUM_ERROR,
   OBJECT_ERROR,
+  SKILL_DISPLACEMENT_KINDS,
   UNKNOWN_FIELD_ERROR,
 } from '../catalogSchema';
 import type {
-  DisplacementKind,
-  SkillDisplacement,
-  WeaponVariantTiming,
+  SkillDisplacementKind,
+  SkillWeaponDisplacement,
+  SkillWeaponVariantTiming,
 } from '../../types/catalog';
 import { compactWeaponVariantTiming } from '../weaponVariants';
 import {
@@ -41,7 +41,7 @@ export function parseVariantTiming(
   record: Record<string, unknown>,
   path: string,
   errors: FieldError[],
-): WeaponVariantTiming | null | undefined {
+): SkillWeaponVariantTiming | null | undefined {
   const value = record.timing;
   if (value === undefined) {
     return null;
@@ -78,7 +78,7 @@ export function parseDisplacement(
   record: Record<string, unknown>,
   path: string,
   errors: FieldError[],
-): SkillDisplacement | null | undefined {
+): SkillWeaponDisplacement | null | undefined {
   const value = readOptionalObject(record, 'displacement', path, errors);
   if (value === undefined) {
     return record.displacement === undefined ? null : undefined;
@@ -87,9 +87,9 @@ export function parseDisplacement(
     return undefined;
   }
   const kindRaw = readString(value, 'kind', `${path}.kind`, errors);
-  const kind = readEnum<DisplacementKind>(
+  const kind = readEnum<SkillDisplacementKind>(
     kindRaw,
-    DISPLACEMENT_KINDS,
+    SKILL_DISPLACEMENT_KINDS,
     `${path}.kind`,
     errors,
     ENUM_ERROR,

@@ -118,37 +118,39 @@ export type SkillKind = 'active' | 'passive' | 'reaction';
 
 export type SkillEffect = 'damage' | 'heal';
 
+/** Mirrors MMO-Infrastructure `lib/game-metadata/models/skill.ts` (main ffc67b9). */
 export const WEAPON_VARIANT_KEYS = ['1h', '2h'] as const;
 
 export type WeaponVariantKey = (typeof WEAPON_VARIANT_KEYS)[number];
 
-export const DISPLACEMENT_KINDS = ['dash', 'leap'] as const;
+export const SKILL_DISPLACEMENT_KINDS = ['dash', 'leap'] as const;
 
-export type DisplacementKind = (typeof DISPLACEMENT_KINDS)[number];
+export type SkillDisplacementKind = (typeof SKILL_DISPLACEMENT_KINDS)[number];
 
-export interface SkillDisplacement {
-  kind: DisplacementKind;
+export interface SkillWeaponDisplacement {
+  kind: SkillDisplacementKind;
   maxDistance: number;
   durationMs: number;
 }
 
-export interface WeaponVariantTiming {
+export interface SkillWeaponVariantTiming {
   castMs?: number;
   activeMs?: number;
   recoveryMs?: number;
 }
 
-export interface WeaponVariant {
+export interface SkillWeaponVariant {
   damageMultiplier?: number;
-  timing?: WeaponVariantTiming;
+  timing?: SkillWeaponVariantTiming;
   range?: number;
   animationKey?: string;
-  displacement?: SkillDisplacement;
+  displacement?: SkillWeaponDisplacement;
 }
 
-export type WeaponVariants = {
-  [K in WeaponVariantKey]?: WeaponVariant;
-};
+export interface SkillWeaponVariants {
+  '1h'?: SkillWeaponVariant;
+  '2h'?: SkillWeaponVariant;
+}
 
 export interface SkillDefinition {
   skillId: string;
@@ -175,7 +177,7 @@ export interface SkillDefinition {
   antiDeathDurationSeconds?: number;
   exhaustedDurationSeconds?: number;
   /** Optional so older published catalog versions still load. */
-  weaponVariants?: WeaponVariants;
+  weaponVariants?: SkillWeaponVariants;
   unlockLevel: number;
   iconPath: string;
 }

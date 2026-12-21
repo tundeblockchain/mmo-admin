@@ -1,13 +1,13 @@
 import {
   DISPLACEMENT_DISTANCE_ERROR,
   DISPLACEMENT_DURATION_ERROR,
-  DISPLACEMENT_KINDS,
   EMPTY_STRING_ERROR,
   ENUM_ERROR,
   MIN_0_INTEGER_ERROR,
   MIN_0_NUMBER_ERROR,
+  SKILL_DISPLACEMENT_KINDS,
 } from '../catalogSchema';
-import type { SkillDisplacement, WeaponVariant, WeaponVariants } from '../../types/catalog';
+import type { SkillWeaponDisplacement, SkillWeaponVariant, SkillWeaponVariants } from '../../types/catalog';
 import {
   requireAtLeast,
   requireInRangeExclusiveMin,
@@ -17,7 +17,7 @@ import {
 } from './fieldRules';
 
 export function getWeaponVariantsFieldErrors(
-  variants: WeaponVariants | undefined,
+  variants: SkillWeaponVariants | undefined,
 ): FieldErrors {
   if (variants === undefined) {
     return {};
@@ -33,7 +33,7 @@ export function getWeaponVariantsFieldErrors(
   return errors;
 }
 
-function variantFieldErrors(variant: WeaponVariant, prefix: string): FieldErrors {
+function variantFieldErrors(variant: SkillWeaponVariant, prefix: string): FieldErrors {
   const errors: FieldErrors = {};
   if (variant.damageMultiplier !== undefined) {
     requireAtLeast(
@@ -60,7 +60,7 @@ function variantFieldErrors(variant: WeaponVariant, prefix: string): FieldErrors
 }
 
 function timingFieldErrors(
-  timing: NonNullable<WeaponVariant['timing']>,
+  timing: NonNullable<SkillWeaponVariant['timing']>,
   prefix: string,
 ): FieldErrors {
   const errors: FieldErrors = {};
@@ -78,9 +78,9 @@ function timingFieldErrors(
   return errors;
 }
 
-function displacementFieldErrors(displacement: SkillDisplacement, prefix: string): FieldErrors {
+function displacementFieldErrors(displacement: SkillWeaponDisplacement, prefix: string): FieldErrors {
   const errors: FieldErrors = {};
-  if (!(DISPLACEMENT_KINDS as readonly string[]).includes(displacement.kind)) {
+  if (!(SKILL_DISPLACEMENT_KINDS as readonly string[]).includes(displacement.kind)) {
     errors[`${prefix}.kind`] = ENUM_ERROR;
   }
   requireInRangeExclusiveMin(

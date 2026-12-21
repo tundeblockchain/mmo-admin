@@ -92,7 +92,7 @@ export const SKILL_CONDITIONS = [
 export const STATUS_CATEGORIES = ['buff', 'debuff', 'dot', 'hot', 'control'] as const;
 
 export { ITEM_RARITIES, WEAPON_TYPES } from '../types/catalog/item';
-export { WEAPON_VARIANT_KEYS, DISPLACEMENT_KINDS } from '../types/catalog/skill';
+export { WEAPON_VARIANT_KEYS, SKILL_DISPLACEMENT_KINDS } from '../types/catalog/skill';
 export const MIN_ITEM_WIRE_ID = 1;
 export const MAX_ITEM_WIRE_ID = 2147483647;
 

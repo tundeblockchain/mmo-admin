@@ -1,5 +1,5 @@
 import { EMPTY_STRING_ERROR, OBJECT_ERROR, UNKNOWN_VARIANT_KEY_ERROR } from '../catalogSchema';
-import type { WeaponVariant, WeaponVariantKey, WeaponVariants } from '../../types/catalog';
+import type { SkillWeaponVariant, WeaponVariantKey, SkillWeaponVariants } from '../../types/catalog';
 import { isWeaponVariantKey } from '../weaponVariants';
 import {
   parseDisplacement,
@@ -21,7 +21,7 @@ export function parseWeaponVariants(
   record: Record<string, unknown>,
   path: string,
   errors: FieldError[],
-): WeaponVariants | null | undefined {
+): SkillWeaponVariants | null | undefined {
   const value = record.weaponVariants;
   if (value === undefined) {
     return null;
@@ -39,7 +39,7 @@ export function parseWeaponVariants(
     return undefined;
   }
 
-  const parsed: WeaponVariants = {};
+  const parsed: SkillWeaponVariants = {};
   let valid = true;
   for (const key of Object.keys(value) as WeaponVariantKey[]) {
     const variant = parseWeaponVariant(value[key], `${path}.${key}`, errors);
@@ -63,7 +63,7 @@ function parseWeaponVariant(
   value: unknown,
   path: string,
   errors: FieldError[],
-): WeaponVariant | undefined {
+): SkillWeaponVariant | undefined {
   if (!isRecord(value)) {
     pushError(errors, path, OBJECT_ERROR);
     return undefined;

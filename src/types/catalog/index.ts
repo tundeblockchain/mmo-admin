@@ -31,15 +31,15 @@ export type {
   SkillKind,
   SkillEffect,
   WeaponVariantKey,
-  DisplacementKind,
-  SkillDisplacement,
-  WeaponVariantTiming,
-  WeaponVariant,
-  WeaponVariants,
+  SkillDisplacementKind,
+  SkillWeaponDisplacement,
+  SkillWeaponVariantTiming,
+  SkillWeaponVariant,
+  SkillWeaponVariants,
   SkillDefinition,
   SkillCatalogData,
 } from './skill';
-export { WEAPON_VARIANT_KEYS, DISPLACEMENT_KINDS } from './skill';
+export { WEAPON_VARIANT_KEYS, SKILL_DISPLACEMENT_KINDS } from './skill';
 export type { StatusCategory, StatusDefinition, StatusCatalogData } from './status';
 export type { ElementDefinition, ElementCatalogData } from './element';
 export type {

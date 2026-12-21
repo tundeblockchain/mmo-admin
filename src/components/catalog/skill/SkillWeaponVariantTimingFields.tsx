@@ -2,7 +2,7 @@ import { Grid } from '@mui/material';
 import { useRef, useState } from 'react';
 import type { FieldErrors } from '../../../lib/catalogValidation';
 import { compactWeaponVariantTiming } from '../../../lib/weaponVariants';
-import type { WeaponVariant } from '../../../types/catalog';
+import type { SkillWeaponVariant } from '../../../types/catalog';
 import { DraftNumberField } from '../../form';
 
 interface TimingDraft {
@@ -12,13 +12,13 @@ interface TimingDraft {
 }
 
 interface SkillWeaponVariantTimingFieldsProps {
-  variant: WeaponVariant;
-  onChange: (variant: WeaponVariant) => void;
+  variant: SkillWeaponVariant;
+  onChange: (variant: SkillWeaponVariant) => void;
   fieldPrefix: string;
   fieldErrors: FieldErrors;
 }
 
-function timingFromVariant(variant: WeaponVariant): TimingDraft {
+function timingFromVariant(variant: SkillWeaponVariant): TimingDraft {
   return {
     castMs: variant.timing?.castMs,
     activeMs: variant.timing?.activeMs,

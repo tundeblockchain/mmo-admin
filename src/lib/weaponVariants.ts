@@ -1,8 +1,8 @@
 import type {
-  WeaponVariant,
+  SkillWeaponVariant,
   WeaponVariantKey,
-  WeaponVariantTiming,
-  WeaponVariants,
+  SkillWeaponVariantTiming,
+  SkillWeaponVariants,
 } from '../types/catalog';
 import { WEAPON_VARIANT_KEYS } from './catalogSchema';
 
@@ -11,9 +11,9 @@ export function isWeaponVariantKey(value: string): value is WeaponVariantKey {
 }
 
 export function compactWeaponVariantTiming(
-  timing: WeaponVariantTiming,
-): WeaponVariantTiming | undefined {
-  const next: WeaponVariantTiming = {};
+  timing: SkillWeaponVariantTiming,
+): SkillWeaponVariantTiming | undefined {
+  const next: SkillWeaponVariantTiming = {};
   if (timing.castMs !== undefined) {
     next.castMs = timing.castMs;
   }
@@ -33,8 +33,8 @@ export function compactWeaponVariantTiming(
   return next;
 }
 
-export function compactWeaponVariant(variant: WeaponVariant): WeaponVariant {
-  const next: WeaponVariant = {};
+export function compactWeaponVariant(variant: SkillWeaponVariant): SkillWeaponVariant {
+  const next: SkillWeaponVariant = {};
   if (variant.damageMultiplier !== undefined) {
     next.damageMultiplier = variant.damageMultiplier;
   }
@@ -57,13 +57,13 @@ export function compactWeaponVariant(variant: WeaponVariant): WeaponVariant {
 }
 
 export function compactWeaponVariants(
-  variants: WeaponVariants | undefined,
-): WeaponVariants | undefined {
+  variants: SkillWeaponVariants | undefined,
+): SkillWeaponVariants | undefined {
   if (variants === undefined) {
     return undefined;
   }
 
-  const next: WeaponVariants = {};
+  const next: SkillWeaponVariants = {};
   for (const key of WEAPON_VARIANT_KEYS) {
     if (variants[key] !== undefined) {
       next[key] = compactWeaponVariant(variants[key]);
@@ -77,10 +77,10 @@ export function compactWeaponVariants(
 }
 
 export function setVariantEnabled(
-  variants: WeaponVariants | undefined,
+  variants: SkillWeaponVariants | undefined,
   key: WeaponVariantKey,
   enabled: boolean,
-): WeaponVariants | undefined {
+): SkillWeaponVariants | undefined {
   if (!enabled) {
     const next = { ...variants };
     delete next[key];
@@ -90,9 +90,9 @@ export function setVariantEnabled(
 }
 
 export function replaceVariant(
-  variants: WeaponVariants | undefined,
+  variants: SkillWeaponVariants | undefined,
   key: WeaponVariantKey,
-  variant: WeaponVariant,
-): WeaponVariants {
+  variant: SkillWeaponVariant,
+): SkillWeaponVariants {
   return { ...variants, [key]: compactWeaponVariant(variant) };
 }

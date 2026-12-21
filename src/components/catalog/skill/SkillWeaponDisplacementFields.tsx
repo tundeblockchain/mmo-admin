@@ -1,17 +1,17 @@
 import { Checkbox, FormControlLabel, Grid } from '@mui/material';
-import { DISPLACEMENT_KINDS } from '../../../lib/catalogSchema';
+import { SKILL_DISPLACEMENT_KINDS } from '../../../lib/catalogSchema';
 import type { FieldErrors } from '../../../lib/catalogValidation';
-import type { DisplacementKind, SkillDisplacement, WeaponVariant } from '../../../types/catalog';
+import type { SkillDisplacementKind, SkillWeaponDisplacement, SkillWeaponVariant } from '../../../types/catalog';
 import { DraftNumberField, SelectField } from '../../form';
 
-const KIND_LABELS: Record<DisplacementKind, string> = {
+const KIND_LABELS: Record<SkillDisplacementKind, string> = {
   dash: 'Dash',
   leap: 'Leap',
 };
 
 interface SkillWeaponDisplacementFieldsProps {
-  variant: WeaponVariant;
-  onChange: (variant: WeaponVariant) => void;
+  variant: SkillWeaponVariant;
+  onChange: (variant: SkillWeaponVariant) => void;
   fieldPrefix: string;
   fieldErrors: FieldErrors;
 }
@@ -25,7 +25,7 @@ export function SkillWeaponDisplacementFields({
   const displacement = variant.displacement;
   const enabled = displacement !== undefined;
 
-  const updateDisplacement = (next: SkillDisplacement | undefined) => {
+  const updateDisplacement = (next: SkillWeaponDisplacement | undefined) => {
     const { displacement: _omitted, ...rest } = variant;
     onChange(next ? { ...rest, displacement: next } : rest);
   };
@@ -55,9 +55,9 @@ export function SkillWeaponDisplacementFields({
               labelId={`${fieldPrefix}-displacement-kind`}
               value={displacement.kind}
               onChange={(value) =>
-                updateDisplacement({ ...displacement, kind: value as DisplacementKind })
+                updateDisplacement({ ...displacement, kind: value as SkillDisplacementKind })
               }
-              options={DISPLACEMENT_KINDS}
+              options={SKILL_DISPLACEMENT_KINDS}
               optionLabels={KIND_LABELS}
               error={fieldErrors[`${fieldPrefix}.displacement.kind`] !== undefined}
             />

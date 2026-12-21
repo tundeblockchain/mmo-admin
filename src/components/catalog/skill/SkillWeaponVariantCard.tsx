@@ -1,6 +1,6 @@
 import { Checkbox, FormControlLabel, Grid, Paper, TextField, Typography } from '@mui/material';
 import type { FieldErrors } from '../../../lib/catalogValidation';
-import type { WeaponVariant } from '../../../types/catalog';
+import type { SkillWeaponVariant } from '../../../types/catalog';
 import { DraftNumberField } from '../../form';
 import { SkillWeaponDisplacementFields } from './SkillWeaponDisplacementFields';
 import { SkillWeaponVariantTimingFields } from './SkillWeaponVariantTimingFields';
@@ -9,9 +9,9 @@ interface SkillWeaponVariantCardProps {
   title: string;
   enabledLabel: string;
   enabled: boolean;
-  variant: WeaponVariant;
+  variant: SkillWeaponVariant;
   onEnabledChange: (enabled: boolean) => void;
-  onChange: (variant: WeaponVariant) => void;
+  onChange: (variant: SkillWeaponVariant) => void;
   fieldPrefix: string;
   fieldErrors: FieldErrors;
 }
