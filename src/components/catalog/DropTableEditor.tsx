@@ -42,7 +42,7 @@ export function DropTableEditor({
 
   return (
     <CatalogEditorLayout
-      title="Drop Table Editor"
+      title="Loot Table Editor"
       description="Pick item ids from the latest published item catalog. Chance is stored as 0 to 1."
     >
       {formError ? (
@@ -51,14 +51,14 @@ export function DropTableEditor({
         </Alert>
       ) : null}
       <TextField
-        label="Drop Table ID"
+        label="Loot Table ID"
         value={tableData.id}
         onChange={(event) => onUpdate({ ...tableData, id: event.target.value })}
         fullWidth
         size="small"
         sx={{ mb: 3 }}
         error={idError !== null}
-        helperText={idError ?? 'Unique identifier for this drop table (e.g. rustback_drops).'}
+        helperText={idError ?? 'Unique identifier for this loot table (e.g. rustback_drops).'}
       />
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>

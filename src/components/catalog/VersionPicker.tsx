@@ -18,7 +18,7 @@ const CATALOG_TYPE_LABELS: Record<CatalogType, string> = {
   element: 'Elements',
   resonance: 'Resonance',
   item: 'Items',
-  'drop-table': 'Drop Tables',
+  'drop-table': 'Loot Tables',
   monster: 'Monsters',
 };
 

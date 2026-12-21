@@ -160,7 +160,7 @@ describe('CatalogPage', () => {
     await clickCatalogNav(user, 'Items');
 
     expect(await screen.findByRole('heading', { name: 'Items', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText(/Publish order: items, then drop-tables, then monsters/)).toBeInTheDocument();
+    expect(screen.getByText(/Publish order: items, then loot-tables, then monsters/)).toBeInTheDocument();
     expect(await screen.findByText('Iron Shard')).toBeInTheDocument();
   });
 });

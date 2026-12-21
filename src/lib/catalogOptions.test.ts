@@ -103,7 +103,7 @@ describe('catalog option helpers', () => {
     expect(catalogReferenceEmptyMessage('class')).toBe('Add a class first.');
     expect(catalogReferenceEmptyMessage('element')).toBe('Add an element first.');
     expect(catalogReferenceEmptyMessage('item')).toBe('Add an item first.');
-    expect(catalogReferenceEmptyMessage('drop-table')).toBe('Add a drop table first.');
+    expect(catalogReferenceEmptyMessage('drop-table')).toBe('Add a loot table first.');
     expect(catalogReferenceHref('class')).toBe('/catalog/classes');
     expect(catalogReferenceHref('item')).toBe('/catalog/items');
     expect(catalogReferenceHref('drop-table')).toBe('/catalog/drop-tables');

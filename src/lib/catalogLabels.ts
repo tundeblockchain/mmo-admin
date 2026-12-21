@@ -5,7 +5,7 @@ export function formatCatalogType(type: CatalogType): string {
     case 'combat-constants':
       return 'Combat Constants';
     case 'drop-table':
-      return 'Drop Table';
+      return 'Loot Table';
     default:
       return type.charAt(0).toUpperCase() + type.slice(1);
   }
@@ -26,7 +26,7 @@ export function entityKindLabel(type: CatalogType): string {
     case 'item':
       return 'item';
     case 'drop-table':
-      return 'drop table';
+      return 'loot table';
     case 'monster':
       return 'monster';
     case 'combat-constants':

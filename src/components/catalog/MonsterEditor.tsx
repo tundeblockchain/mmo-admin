@@ -34,7 +34,7 @@ export function MonsterEditor({
   return (
     <CatalogEditorLayout
       title="Monster Editor"
-      description="Pick a drop table from the latest published drop-table catalog. XP and money are per-monster rewards."
+      description="Pick a loot table from the latest published loot table catalog. XP and money are per-monster rewards."
     >
       {formError ? (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -57,7 +57,7 @@ export function MonsterEditor({
         <Grid size={{ xs: 12, sm: 6 }}>
           <CatalogReferenceSelect
             catalogType="drop-table"
-            label="Drop Table"
+            label="Loot table"
             labelId="monster-drop-table-label"
             value={monsterData.dropTableId}
             onChange={(value) => handleFieldChange('dropTableId', value)}

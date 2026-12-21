@@ -20,7 +20,7 @@ export function DropTableDetail({ tableData }: DropTableDetailProps) {
   if (!tableData) {
     return (
       <Box sx={{ p: 3, textAlign: 'center' }}>
-        <Typography color="text.secondary">Select a drop table to view details</Typography>
+        <Typography color="text.secondary">Select a loot table to view details</Typography>
       </Box>
     );
   }
@@ -35,7 +35,7 @@ export function DropTableDetail({ tableData }: DropTableDetailProps) {
         Entries
       </Typography>
       {tableData.entries.length === 0 ? (
-        <Typography color="text.secondary">No entries in this drop table.</Typography>
+        <Typography color="text.secondary">No entries in this loot table.</Typography>
       ) : (
         <Table size="small">
           <TableHead>

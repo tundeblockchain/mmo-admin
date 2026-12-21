@@ -37,7 +37,7 @@ describe('lootValidation', () => {
     });
   });
 
-  it('validates drop table entries against published item ids', () => {
+  it('validates drop-table entries against published item ids', () => {
     const table: DropTableDefinition = {
       ...createDefaultDropTable(),
       id: 'rustback_drops',
@@ -65,7 +65,7 @@ describe('lootValidation', () => {
     expect(getDropTableFieldErrors(table, { publishedItemIds: new Set(['iron_shard']) })).toEqual({});
   });
 
-  it('validates monster rewards and published drop table ids', () => {
+  it('validates monster rewards and published drop-table ids', () => {
     const monster: MonsterDefinition = {
       ...createDefaultMonster(),
       id: 'rustback_beetle',

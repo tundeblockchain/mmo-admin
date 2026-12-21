@@ -96,7 +96,7 @@ export const MIN_ITEM_WIRE_ID = 1;
 export const MAX_ITEM_WIRE_ID = 2147483647;
 
 export const LOOT_PUBLISH_ORDER_HINT =
-  'Publish order: items, then drop-tables, then monsters. Cross-references are checked against the latest published catalogs.';
+  'Publish order: items, then loot-tables, then monsters. Cross-references are checked against the latest published catalogs.';
 
 export const INTEGER_ERROR = 'Must be an integer';
 export const NUMBER_ERROR = 'Must be a number';
