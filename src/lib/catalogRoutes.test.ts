@@ -58,4 +58,13 @@ describe('catalogRoutes', () => {
       expect(catalogLabelForType(section.type)).toBe(section.label);
     }
   });
+
+  it('keeps the drop-table slug and type while showing Loot Tables', () => {
+    expect(CATALOG_SECTIONS.find((section) => section.type === 'drop-table')).toEqual({
+      type: 'drop-table',
+      slug: 'drop-tables',
+      label: 'Loot Tables',
+    });
+    expect(catalogPathForType('drop-table')).toBe('/catalog/drop-tables');
+  });
 });

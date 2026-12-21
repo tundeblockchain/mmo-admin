@@ -14,7 +14,8 @@ describe('DropTableEditor', () => {
     const onUpdate = vi.fn();
     render(<DropTableEditor tableData={table} onUpdate={onUpdate} />);
 
-    expect(screen.getByRole('textbox', { name: 'Drop Table ID' })).toHaveValue('rustback_drops');
+    expect(screen.getByRole('heading', { name: 'Loot Table Editor' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Loot Table ID' })).toHaveValue('rustback_drops');
     expect(screen.getByRole('textbox', { name: 'Chance (%)' })).toHaveValue('80');
 
     await user.click(screen.getByRole('button', { name: /add entry/i }));

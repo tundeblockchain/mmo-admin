@@ -37,7 +37,7 @@ export function getIdFieldLabel(catalogType: CatalogType): string {
     case 'item':
       return 'Item ID';
     case 'drop-table':
-      return 'Drop Table ID';
+      return 'Loot Table ID';
     case 'monster':
       return 'Monster ID';
     case 'combat-constants':

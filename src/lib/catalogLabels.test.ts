@@ -11,8 +11,8 @@ describe('formatCatalogType', () => {
     expect(formatCatalogType('combat-constants')).toBe('Combat Constants');
   });
 
-  it('formats drop-table as Drop Table', () => {
-    expect(formatCatalogType('drop-table')).toBe('Drop Table');
+  it('formats drop-table as Loot Table', () => {
+    expect(formatCatalogType('drop-table')).toBe('Loot Table');
     expect(formatCatalogType('item')).toBe('Item');
     expect(formatCatalogType('monster')).toBe('Monster');
   });
@@ -22,7 +22,7 @@ describe('entityKindLabel', () => {
   it('returns the singular kind used in delete copy', () => {
     expect(entityKindLabel('class')).toBe('class');
     expect(entityKindLabel('combat-constants')).toBe('combat constants');
-    expect(entityKindLabel('drop-table')).toBe('drop table');
+    expect(entityKindLabel('drop-table')).toBe('loot table');
     expect(entityKindLabel('item')).toBe('item');
     expect(entityKindLabel('monster')).toBe('monster');
   });

@@ -32,9 +32,9 @@ export function DropTableList({
       selectedIndex={selectedIndex}
       getId={(item) => item.id}
       getDisplayName={(item) => item.id}
-      untitledLabel="drop table"
-      entityLabel="Drop Table"
-      emptyNoun="drop tables"
+      untitledLabel="loot table"
+      entityLabel="Loot Table"
+      emptyNoun="loot tables"
       onSelect={onSelectTable}
       isLoading={isLoading}
       error={error}

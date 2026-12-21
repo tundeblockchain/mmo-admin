@@ -42,7 +42,7 @@ export function MonsterList({
       onAdd={onAdd}
       onRequestDelete={onRequestDelete}
       renderSecondary={(monster) => (
-        <Chip label={monster.dropTableId || 'no drop table'} size="small" sx={{ mt: 0.5 }} />
+        <Chip label={monster.dropTableId || 'no loot table'} size="small" sx={{ mt: 0.5 }} />
       )}
     />
   );

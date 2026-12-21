@@ -51,7 +51,7 @@ describe('catalogIds', () => {
     expect(getIdFieldLabel('element')).toBe('Element ID');
     expect(getIdFieldLabel('resonance')).toBe('Resonance ID');
     expect(getIdFieldLabel('item')).toBe('Item ID');
-    expect(getIdFieldLabel('drop-table')).toBe('Drop Table ID');
+    expect(getIdFieldLabel('drop-table')).toBe('Loot Table ID');
     expect(getIdFieldLabel('monster')).toBe('Monster ID');
   });
 

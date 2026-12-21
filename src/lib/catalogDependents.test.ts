@@ -120,13 +120,13 @@ describe('findCatalogDependents', () => {
     expect(findCatalogDependents('skill', 'vanguard_cleaving_strike', snapshot)).toEqual([]);
   });
 
-  it('finds drop tables that reference an item', () => {
+  it('finds drop-table entries that reference an item', () => {
     expect(
       findCatalogDependents('item', 'iron_shard', { 'drop-table': mockDropTableCatalog.data }),
     ).toEqual([{ catalogType: 'drop-table', id: 'rustback_drops', displayName: 'rustback_drops' }]);
   });
 
-  it('finds monsters that reference a drop table', () => {
+  it('finds monsters that reference a drop-table', () => {
     expect(findCatalogDependents('drop-table', 'rustback_drops', { monster: mockMonsterCatalog.data })).toEqual([
       { catalogType: 'monster', id: 'rustback_beetle', displayName: 'Rustback Beetle' },
     ]);

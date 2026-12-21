@@ -70,7 +70,7 @@ export function ItemEditor({
         idHelperText={
           identityLocked
             ? PUBLISHED_ITEM_ID_LOCKED_HELPER
-            : 'Unique catalog key used by drop tables and inventory.'
+            : 'Unique catalog key used by loot tables and inventory.'
         }
         nameLabel="Name"
         nameValue={itemData.name}

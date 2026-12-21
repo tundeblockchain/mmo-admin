@@ -149,16 +149,16 @@ export const ITEM_ADD_ENTRY_CONFIG: AddEntryConfig = {
 
 export const DROP_TABLE_ADD_ENTRY_CONFIG: AddEntryConfig = {
   catalogType: 'drop-table',
-  title: 'Add Drop Table',
-  entityLabel: 'Drop Table',
+  title: 'Add Loot Table',
+  entityLabel: 'Loot Table',
   fields: [
     {
       key: 'id',
-      label: 'Drop Table ID',
+      label: 'Loot Table ID',
       kind: 'text',
       required: true,
       idField: true,
-      helperText: 'Unique identifier for this drop table (e.g. rustback_drops).',
+      helperText: 'Unique identifier for this loot table (e.g. rustback_drops).',
     },
   ],
 };
@@ -179,7 +179,7 @@ export const MONSTER_ADD_ENTRY_CONFIG: AddEntryConfig = {
     { key: 'name', label: 'Name', kind: 'text', required: true },
     {
       key: 'dropTableId',
-      label: 'Drop Table',
+      label: 'Loot table',
       kind: 'catalog-select',
       catalogType: 'drop-table',
       required: true,

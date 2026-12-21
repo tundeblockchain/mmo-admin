@@ -14,7 +14,7 @@ export const CATALOG_SECTIONS: readonly CatalogSection[] = [
   { type: 'element', slug: 'elements', label: 'Elements' },
   { type: 'resonance', slug: 'resonance', label: 'Resonance' },
   { type: 'item', slug: 'items', label: 'Items' },
-  { type: 'drop-table', slug: 'drop-tables', label: 'Drop Tables' },
+  { type: 'drop-table', slug: 'drop-tables', label: 'Loot Tables' },
   { type: 'monster', slug: 'monsters', label: 'Monsters' },
 ];
 

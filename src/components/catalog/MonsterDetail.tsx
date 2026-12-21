@@ -25,7 +25,7 @@ export function MonsterDetail({ monsterData }: MonsterDetailProps) {
 
   const info = [
     { label: 'ID', value: monsterData.id },
-    { label: 'Drop Table', value: monsterData.dropTableId },
+    { label: 'Loot table', value: monsterData.dropTableId },
     { label: 'XP Reward', value: monsterData.xpReward },
     { label: 'Money Reward', value: monsterData.moneyReward },
   ];

@@ -61,7 +61,7 @@ describe('Layout', () => {
       'href',
       '/catalog/items',
     );
-    expect(screen.getByRole('link', { name: 'Drop Tables' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Loot Tables' })).toHaveAttribute(
       'href',
       '/catalog/drop-tables',
     );
