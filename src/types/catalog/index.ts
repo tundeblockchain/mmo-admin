@@ -30,9 +30,16 @@ export type {
   PvPMultipliers,
   SkillKind,
   SkillEffect,
+  WeaponVariantKey,
+  SkillDisplacementKind,
+  SkillWeaponDisplacement,
+  SkillWeaponVariantTiming,
+  SkillWeaponVariant,
+  SkillWeaponVariants,
   SkillDefinition,
   SkillCatalogData,
 } from './skill';
+export { WEAPON_VARIANT_KEYS, SKILL_DISPLACEMENT_KINDS } from './skill';
 export type { StatusCategory, StatusDefinition, StatusCatalogData } from './status';
 export type { ElementDefinition, ElementCatalogData } from './element';
 export type {
@@ -45,8 +52,8 @@ export type {
   CombatConstantsData,
   CombatConstantsCatalogData,
 } from './combat';
-export type { ItemRarity, ItemId, ItemDefinition, ItemCatalogData } from './item';
-export { ITEM_RARITIES } from './item';
+export type { ItemRarity, WeaponType, ItemId, ItemDefinition, ItemCatalogData } from './item';
+export { ITEM_RARITIES, WEAPON_TYPES } from './item';
 export type {
   DropTableId,
   DropTableEntry,

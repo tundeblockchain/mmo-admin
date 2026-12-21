@@ -91,7 +91,8 @@ export const SKILL_CONDITIONS = [
 
 export const STATUS_CATEGORIES = ['buff', 'debuff', 'dot', 'hot', 'control'] as const;
 
-export { ITEM_RARITIES } from '../types/catalog/item';
+export { ITEM_RARITIES, WEAPON_TYPES } from '../types/catalog/item';
+export { WEAPON_VARIANT_KEYS, SKILL_DISPLACEMENT_KINDS } from '../types/catalog/skill';
 export const MIN_ITEM_WIRE_ID = 1;
 export const MAX_ITEM_WIRE_ID = 2147483647;
 
@@ -111,6 +112,12 @@ export const OBJECT_ERROR = 'Must be an object';
 export const UNKNOWN_REF_ERROR = 'Referenced id does not exist';
 export const MIN_1_INTEGER_ERROR = 'Must be an integer of at least 1';
 export const MIN_0_INTEGER_ERROR = 'Must be an integer of at least 0';
+export const MIN_0_NUMBER_ERROR = 'Must be a number of at least 0';
+export const DISPLACEMENT_DISTANCE_ERROR = 'Must be greater than 0 and at most 30';
+export const DISPLACEMENT_DURATION_ERROR = 'Must be an integer from 1 to 5000';
+export const UNKNOWN_VARIANT_KEY_ERROR = 'Unknown weapon variant key';
+export const UNKNOWN_FIELD_ERROR = 'Unknown field';
+export const EMPTY_STRING_ERROR = 'Must be a non-empty string';
 export const MAX_LT_MIN_ERROR = 'Must be greater than or equal to min quantity';
 export const WIRE_ID_RANGE_ERROR = `Must be an integer from 1 to ${MAX_ITEM_WIRE_ID}`;
 export const WIRE_ID_DUPLICATE_ERROR = 'wireId must be unique in this catalog';

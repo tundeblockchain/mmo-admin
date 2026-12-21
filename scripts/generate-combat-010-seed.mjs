@@ -17,6 +17,20 @@ const skill = (classId, name, rest) => ({
   ...rest,
 });
 
+const OVERRUN_DISPLACEMENT = { kind: 'dash', maxDistance: 10, durationMs: 600 };
+const EARTHSHATTER_DISPLACEMENT = { kind: 'leap', maxDistance: 5, durationMs: 250 };
+
+const vanguardWeaponVariants = (skillId, displacement) => ({
+  '1h': {
+    animationKey: `${skillId}_1h`,
+    ...(displacement ? { displacement } : {}),
+  },
+  '2h': {
+    animationKey: `${skillId}_2h`,
+    ...(displacement ? { displacement } : {}),
+  },
+});
+
 const status = (statusId, displayName, extra) => ({
   statusId,
   displayName,
@@ -224,6 +238,7 @@ const skills = [
     timing: { castMs: 0, activeMs: 350, recoveryMs: 300 },
     stagger: { staggerPower: 20, canStagger: true },
     pvpMultipliers: { damageMultiplier: 0.90, resourceOverride: { resourceId: 'resolve', amount: 12 } },
+    weaponVariants: vanguardWeaponVariants('vanguard_cleaving_strike'),
     unlockLevel: 1,
   }),
   skill('vanguard', 'shield_breaker', {
@@ -235,6 +250,7 @@ const skills = [
     timing: { castMs: 200, activeMs: 250, recoveryMs: 450 },
     stagger: { staggerPower: 55, canStagger: true, statusBuildup: { status: 'armor_break', value: 35 } },
     pvpMultipliers: { damageMultiplier: 0.90, staggerMultiplier: 0.70 },
+    weaponVariants: vanguardWeaponVariants('vanguard_shield_breaker'),
     unlockLevel: 4,
   }),
   skill('vanguard', 'brace', {
@@ -247,6 +263,7 @@ const skills = [
     timing: { castMs: 0, activeMs: 0, recoveryMs: 200, activePhaseType: 'hold' },
     stagger: { staggerPower: 0, staggerResist: 0.50, canStagger: false },
     pvpMultipliers: { effectOverrides: { blockReduction: 0.50 }, resourceOverride: { resourceId: 'resolve', amount: 8 } },
+    weaponVariants: vanguardWeaponVariants('vanguard_brace'),
     unlockLevel: 8,
   }),
   skill('vanguard', 'counterblow', {
@@ -266,6 +283,7 @@ const skills = [
     timing: { castMs: 0, activeMs: 220, recoveryMs: 400 },
     stagger: { staggerPower: 45, canStagger: true, bonusStagger: { condition: 'perfect_timing', value: 70 } },
     pvpMultipliers: { damageMultiplier: 0.85, staggerMultiplier: 0.60 },
+    weaponVariants: vanguardWeaponVariants('vanguard_counterblow'),
     unlockLevel: 12,
   }),
   skill('vanguard', 'war_cry', {
@@ -278,6 +296,7 @@ const skills = [
     timing: { castMs: 300, activeMs: 100, recoveryMs: 350 },
     stagger: { staggerPower: 0, canStagger: false },
     pvpMultipliers: { durationSeconds: 4, effectOverrides: { weaken: -0.10 } },
+    weaponVariants: vanguardWeaponVariants('vanguard_war_cry'),
     unlockLevel: 16,
   }),
   skill('vanguard', 'earthshatter', {
@@ -293,6 +312,7 @@ const skills = [
     timing: { castMs: 500, activeMs: 250, recoveryMs: 650 },
     stagger: { staggerPower: 65, canStagger: true, bonusStagger: { condition: 'center', value: 97 } },
     pvpMultipliers: { damageMultiplier: 0.80, staggerMultiplier: 0.65 },
+    weaponVariants: vanguardWeaponVariants('vanguard_earthshatter', EARTHSHATTER_DISPLACEMENT),
     unlockLevel: 22,
   }),
   skill('vanguard', 'unbreakable', {
@@ -321,6 +341,7 @@ const skills = [
     timing: { castMs: 100, activeMs: 600, recoveryMs: 450 },
     stagger: { staggerPower: 30, canStagger: true, bonusStagger: { condition: 'elite_boss', value: 65 } },
     pvpMultipliers: { damageMultiplier: 0.85, effectOverrides: { knockbackToFlinch: 1 } },
+    weaponVariants: vanguardWeaponVariants('vanguard_overrun', OVERRUN_DISPLACEMENT),
     unlockLevel: 40,
   }),
 ];
@@ -936,6 +957,27 @@ const shadeSkills = [
   }),
 ];
 
+const items = [
+  {
+    id: 'vanguard_arming_sword',
+    wireId: 6,
+    name: 'Vanguard Arming Sword',
+    iconRef: 'icons/items/vanguard_arming_sword.png',
+    stackSize: 1,
+    rarity: 'common',
+    weaponType: '1h',
+  },
+  {
+    id: 'vanguard_greatsword',
+    wireId: 7,
+    name: 'Vanguard Greatsword',
+    iconRef: 'icons/items/vanguard_greatsword.png',
+    stackSize: 1,
+    rarity: 'common',
+    weaponType: '2h',
+  },
+];
+
 const bundle = {
   versionTag: 'combat-0.1.0',
   class: classes,
@@ -943,6 +985,7 @@ const bundle = {
   status: statuses,
   element: elements,
   resonance: resonances,
+  item: items,
   'combat-constants': combatConstants,
 };
 

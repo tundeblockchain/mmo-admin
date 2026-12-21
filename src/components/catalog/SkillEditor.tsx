@@ -9,6 +9,7 @@ import { SkillPvpSection } from './skill/SkillPvpSection';
 import { SkillResourceEffectsSection } from './skill/SkillResourceEffectsSection';
 import { SkillStaggerSection } from './skill/SkillStaggerSection';
 import { SkillTimingSection } from './skill/SkillTimingSection';
+import { SkillWeaponVariantsSection } from './skill/SkillWeaponVariantsSection';
 
 interface SkillEditorProps {
   skillData: SkillDefinition;
@@ -45,6 +46,11 @@ export function SkillEditor({
         fieldErrors={fieldErrors}
       />
       <SkillCoefficientsSection
+        skillData={skillData}
+        onUpdate={handleUpdate}
+        fieldErrors={fieldErrors}
+      />
+      <SkillWeaponVariantsSection
         skillData={skillData}
         onUpdate={handleUpdate}
         fieldErrors={fieldErrors}

@@ -9,6 +9,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { resolveWeaponType, WEAPON_TYPE_LABELS } from '../../lib/weaponTypes';
 import type { ItemDefinition } from '../../types/catalog';
 
 interface ItemDetailProps {
@@ -29,6 +30,7 @@ export function ItemDetail({ itemData }: ItemDetailProps) {
     { label: 'Wire ID', value: itemData.wireId },
     { label: 'Icon Ref', value: itemData.iconRef },
     { label: 'Stack Size', value: itemData.stackSize },
+    { label: 'Weapon Type', value: WEAPON_TYPE_LABELS[resolveWeaponType(itemData.weaponType)] },
   ];
 
   return (

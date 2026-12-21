@@ -210,6 +210,14 @@
           "resourceId": "resolve",
           "amount": 12
         }
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_cleaving_strike_1h"
+        },
+        "2h": {
+          "animationKey": "vanguard_cleaving_strike_2h"
+        }
       }
     },
     {
@@ -259,6 +267,14 @@
       "pvpMultipliers": {
         "damageMultiplier": 0.9,
         "staggerMultiplier": 0.7
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_shield_breaker_1h"
+        },
+        "2h": {
+          "animationKey": "vanguard_shield_breaker_2h"
+        }
       }
     },
     {
@@ -312,6 +328,14 @@
         "resourceOverride": {
           "resourceId": "resolve",
           "amount": 8
+        }
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_brace_1h"
+        },
+        "2h": {
+          "animationKey": "vanguard_brace_2h"
         }
       }
     },
@@ -374,6 +398,14 @@
       "pvpMultipliers": {
         "damageMultiplier": 0.85,
         "staggerMultiplier": 0.6
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_counterblow_1h"
+        },
+        "2h": {
+          "animationKey": "vanguard_counterblow_2h"
+        }
       }
     },
     {
@@ -411,6 +443,14 @@
         "durationSeconds": 4,
         "effectOverrides": {
           "weaken": -0.1
+        }
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_war_cry_1h"
+        },
+        "2h": {
+          "animationKey": "vanguard_war_cry_2h"
         }
       }
     },
@@ -467,6 +507,24 @@
       "pvpMultipliers": {
         "damageMultiplier": 0.8,
         "staggerMultiplier": 0.65
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_earthshatter_1h",
+          "displacement": {
+            "kind": "leap",
+            "maxDistance": 5,
+            "durationMs": 250
+          }
+        },
+        "2h": {
+          "animationKey": "vanguard_earthshatter_2h",
+          "displacement": {
+            "kind": "leap",
+            "maxDistance": 5,
+            "durationMs": 250
+          }
+        }
       }
     },
     {
@@ -569,6 +627,24 @@
         "damageMultiplier": 0.85,
         "effectOverrides": {
           "knockbackToFlinch": 1
+        }
+      },
+      "weaponVariants": {
+        "1h": {
+          "animationKey": "vanguard_overrun_1h",
+          "displacement": {
+            "kind": "dash",
+            "maxDistance": 10,
+            "durationMs": 600
+          }
+        },
+        "2h": {
+          "animationKey": "vanguard_overrun_2h",
+          "displacement": {
+            "kind": "dash",
+            "maxDistance": 10,
+            "durationMs": 600
+          }
         }
       }
     },
@@ -3085,6 +3161,26 @@
           "bonusPercent": 0.08
         }
       ]
+    }
+  ],
+  "item": [
+    {
+      "id": "vanguard_arming_sword",
+      "wireId": 6,
+      "name": "Vanguard Arming Sword",
+      "iconRef": "icons/items/vanguard_arming_sword.png",
+      "stackSize": 1,
+      "rarity": "common",
+      "weaponType": "1h"
+    },
+    {
+      "id": "vanguard_greatsword",
+      "wireId": 7,
+      "name": "Vanguard Greatsword",
+      "iconRef": "icons/items/vanguard_greatsword.png",
+      "stackSize": 1,
+      "rarity": "common",
+      "weaponType": "2h"
     }
   ],
   "combat-constants": {

@@ -4,10 +4,12 @@ import {
   ITEM_RARITIES,
   MAX_ITEM_WIRE_ID,
   PUBLISHED_ITEM_ID_LOCKED_HELPER,
+  WEAPON_TYPES,
 } from '../../lib/catalogSchema';
 import { isItemIdentityLocked, nextFreeWireId } from '../../lib/itemWireId';
 import type { FieldErrors } from '../../lib/catalogValidation';
-import type { ItemDefinition, ItemRarity } from '../../types/catalog';
+import type { ItemDefinition, ItemRarity, WeaponType } from '../../types/catalog';
+import { resolveWeaponType, WEAPON_TYPE_LABELS, withWeaponType } from '../../lib/weaponTypes';
 import {
   CatalogEditorLayout,
   DraftIntegerField,
@@ -51,7 +53,10 @@ export function ItemEditor({
   );
 
   return (
-    <CatalogEditorLayout title="Item Editor" description="Edit item identity, wire id, stack size, and rarity.">
+    <CatalogEditorLayout
+      title="Item Editor"
+      description="Edit item identity, wire id, stack size, rarity, and weapon type."
+    >
       {formError ? (
         <Alert severity="error" sx={{ mb: 2 }}>
           {formError}
@@ -114,6 +119,17 @@ export function ItemEditor({
             onChange={(value) => handleFieldChange('rarity', value as ItemRarity)}
             options={ITEM_RARITIES}
             error={fieldErrors.rarity !== undefined}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }}>
+          <SelectField
+            label="Weapon Type"
+            labelId="item-weapon-type-label"
+            value={resolveWeaponType(itemData.weaponType)}
+            onChange={(value) => onUpdate(withWeaponType(itemData, value as WeaponType))}
+            options={WEAPON_TYPES}
+            optionLabels={WEAPON_TYPE_LABELS}
+            error={fieldErrors.weaponType !== undefined}
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6 }}>

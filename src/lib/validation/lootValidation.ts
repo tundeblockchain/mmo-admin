@@ -5,6 +5,7 @@ import {
   MIN_1_INTEGER_ERROR,
   REQUIRED_ERROR,
   UNKNOWN_REF_ERROR,
+  WEAPON_TYPES,
 } from '../catalogSchema';
 import { ITEM_RARITIES, type DropTableDefinition, type ItemDefinition, type MonsterDefinition } from '../../types/catalog';
 import { wireIdError } from '../itemWireId';
@@ -48,6 +49,12 @@ export function getItemFieldErrors(
   requireMinInteger(item.stackSize, 1, errors, 'stackSize', MIN_1_INTEGER_ERROR);
   if (!(ITEM_RARITIES as readonly string[]).includes(item.rarity)) {
     errors.rarity = ENUM_ERROR;
+  }
+  if (
+    item.weaponType !== undefined &&
+    !(WEAPON_TYPES as readonly string[]).includes(item.weaponType)
+  ) {
+    errors.weaponType = ENUM_ERROR;
   }
 
   const wireError = wireIdError(
