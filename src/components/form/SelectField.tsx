@@ -12,6 +12,7 @@ interface SelectFieldProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   options: readonly T[];
+  optionLabels?: Partial<Record<T, string>>;
   includeEmpty?: boolean;
   emptyLabel?: string;
   error?: boolean;
@@ -23,6 +24,7 @@ export function SelectField<T extends string>({
   value,
   onChange,
   options,
+  optionLabels,
   includeEmpty = false,
   emptyLabel = 'None',
   error = false,
@@ -38,7 +40,7 @@ export function SelectField<T extends string>({
         {includeEmpty && <MenuItem value="">{emptyLabel}</MenuItem>}
         {options.map((option) => (
           <MenuItem key={option} value={option}>
-            {option}
+            {optionLabels?.[option] ?? option}
           </MenuItem>
         ))}
       </Select>

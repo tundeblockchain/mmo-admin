@@ -118,6 +118,38 @@ export type SkillKind = 'active' | 'passive' | 'reaction';
 
 export type SkillEffect = 'damage' | 'heal';
 
+export const WEAPON_VARIANT_KEYS = ['1h', '2h'] as const;
+
+export type WeaponVariantKey = (typeof WEAPON_VARIANT_KEYS)[number];
+
+export const DISPLACEMENT_KINDS = ['dash', 'leap'] as const;
+
+export type DisplacementKind = (typeof DISPLACEMENT_KINDS)[number];
+
+export interface SkillDisplacement {
+  kind: DisplacementKind;
+  maxDistance: number;
+  durationMs: number;
+}
+
+export interface WeaponVariantTiming {
+  castMs: number;
+  activeMs: number;
+  recoveryMs: number;
+}
+
+export interface WeaponVariant {
+  damageMultiplier?: number;
+  timing?: WeaponVariantTiming;
+  range?: number;
+  animationKey?: string;
+  displacement?: SkillDisplacement;
+}
+
+export type WeaponVariants = {
+  [K in WeaponVariantKey]?: WeaponVariant;
+};
+
 export interface SkillDefinition {
   skillId: string;
   classId: ClassId;
@@ -142,6 +174,8 @@ export interface SkillDefinition {
   pvpMultipliers?: PvPMultipliers;
   antiDeathDurationSeconds?: number;
   exhaustedDurationSeconds?: number;
+  /** Optional so older published catalog versions still load. */
+  weaponVariants?: WeaponVariants;
   unlockLevel: number;
   iconPath: string;
 }

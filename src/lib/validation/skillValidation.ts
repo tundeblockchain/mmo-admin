@@ -14,6 +14,7 @@ import {
   requireRange01,
   type FieldErrors,
 } from './fieldRules';
+import { getWeaponVariantsFieldErrors } from './weaponVariantValidation';
 
 export function getSkillFieldErrors(skill: SkillDefinition): FieldErrors {
   const errors: FieldErrors = {};
@@ -121,6 +122,8 @@ export function getSkillFieldErrors(skill: SkillDefinition): FieldErrors {
       });
     }
   }
+
+  Object.assign(errors, getWeaponVariantsFieldErrors(skill.weaponVariants));
 
   return errors;
 }

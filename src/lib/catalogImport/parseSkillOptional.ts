@@ -24,6 +24,7 @@ import {
   readString,
 } from './parseHelpers';
 import { parsePvp } from './parseSkillPvp';
+import { parseWeaponVariants } from './parseSkillWeaponVariants';
 import type { FieldError } from './types';
 
 export function parseSkillOptional(
@@ -53,12 +54,14 @@ export function parseSkillOptional(
   const stagger = parseStagger(record, `${path}.stagger`, errors);
   const pvpMultipliers = parsePvp(record, `${path}.pvpMultipliers`, errors);
   const effect = parseOptionalSkillEffect(record, `${path}.effect`, errors);
+  const weaponVariants = parseWeaponVariants(record, `${path}.weaponVariants`, errors);
 
   if (
     timing === undefined ||
     stagger === undefined ||
     pvpMultipliers === undefined ||
-    effect === undefined
+    effect === undefined ||
+    weaponVariants === undefined
   ) {
     return undefined;
   }
@@ -71,6 +74,7 @@ export function parseSkillOptional(
     ...(stagger ? { stagger } : {}),
     ...(pvpMultipliers ? { pvpMultipliers } : {}),
     ...(effect ? { effect } : {}),
+    ...(weaponVariants ? { weaponVariants } : {}),
   };
 }
 

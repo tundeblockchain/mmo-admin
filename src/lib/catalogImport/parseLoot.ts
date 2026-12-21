@@ -1,10 +1,11 @@
-import { ENUM_ERROR, ITEM_RARITIES, OBJECT_ERROR } from '../catalogSchema';
+import { ENUM_ERROR, ITEM_RARITIES, OBJECT_ERROR, WEAPON_TYPES } from '../catalogSchema';
 import type {
   DropTableDefinition,
   DropTableEntry,
   ItemDefinition,
   ItemRarity,
   MonsterDefinition,
+  WeaponType,
 } from '../../types/catalog';
 import {
   isRecord,
@@ -12,6 +13,7 @@ import {
   readArray,
   readEnum,
   readNumber,
+  readOptionalString,
   readString,
 } from './parseHelpers';
 import type { FieldError } from './types';
@@ -33,6 +35,7 @@ export function parseItemDefinition(
   const stackSize = readNumber(value, 'stackSize', `${path}.stackSize`, errors);
   const rarityRaw = readString(value, 'rarity', `${path}.rarity`, errors);
   const rarity = readEnum<ItemRarity>(rarityRaw, ITEM_RARITIES, `${path}.rarity`, errors, ENUM_ERROR);
+  const weaponType = parseOptionalWeaponType(value, `${path}.weaponType`, errors);
 
   if (
     id === undefined ||
@@ -40,12 +43,33 @@ export function parseItemDefinition(
     name === undefined ||
     iconRef === undefined ||
     stackSize === undefined ||
-    rarity === undefined
+    rarity === undefined ||
+    weaponType === undefined
   ) {
     return undefined;
   }
 
-  return { id, wireId, name, iconRef, stackSize, rarity };
+  return {
+    id,
+    wireId,
+    name,
+    iconRef,
+    stackSize,
+    rarity,
+    ...(weaponType ? { weaponType } : {}),
+  };
+}
+
+function parseOptionalWeaponType(
+  record: Record<string, unknown>,
+  path: string,
+  errors: FieldError[],
+): WeaponType | null | undefined {
+  const raw = readOptionalString(record, 'weaponType', path, errors);
+  if (raw === undefined) {
+    return 'weaponType' in record ? undefined : null;
+  }
+  return readEnum<WeaponType>(raw, WEAPON_TYPES, path, errors, ENUM_ERROR) ?? undefined;
 }
 
 export function parseDropTableDefinition(

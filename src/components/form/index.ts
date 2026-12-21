@@ -4,6 +4,7 @@ export { PercentField } from './PercentField';
 export { OptionalPercentField } from './OptionalPercentField';
 export { BlurPercentField } from './BlurPercentField';
 export { DraftIntegerField } from './DraftIntegerField';
+export { DraftNumberField } from './DraftNumberField';
 export { SelectField } from './SelectField';
 export { CatalogReferenceSelect } from './CatalogReferenceSelect';
 export { IdentityFields } from './IdentityFields';
