@@ -1,6 +1,7 @@
 import type {
   WeaponVariant,
   WeaponVariantKey,
+  WeaponVariantTiming,
   WeaponVariants,
 } from '../types/catalog';
 import { WEAPON_VARIANT_KEYS } from './catalogSchema';
@@ -9,13 +10,39 @@ export function isWeaponVariantKey(value: string): value is WeaponVariantKey {
   return (WEAPON_VARIANT_KEYS as readonly string[]).includes(value);
 }
 
+export function compactWeaponVariantTiming(
+  timing: WeaponVariantTiming,
+): WeaponVariantTiming | undefined {
+  const next: WeaponVariantTiming = {};
+  if (timing.castMs !== undefined) {
+    next.castMs = timing.castMs;
+  }
+  if (timing.activeMs !== undefined) {
+    next.activeMs = timing.activeMs;
+  }
+  if (timing.recoveryMs !== undefined) {
+    next.recoveryMs = timing.recoveryMs;
+  }
+  if (
+    next.castMs === undefined &&
+    next.activeMs === undefined &&
+    next.recoveryMs === undefined
+  ) {
+    return undefined;
+  }
+  return next;
+}
+
 export function compactWeaponVariant(variant: WeaponVariant): WeaponVariant {
   const next: WeaponVariant = {};
   if (variant.damageMultiplier !== undefined) {
     next.damageMultiplier = variant.damageMultiplier;
   }
   if (variant.timing) {
-    next.timing = variant.timing;
+    const timing = compactWeaponVariantTiming(variant.timing);
+    if (timing) {
+      next.timing = timing;
+    }
   }
   if (variant.range !== undefined) {
     next.range = variant.range;

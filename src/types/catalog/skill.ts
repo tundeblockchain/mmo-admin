@@ -133,9 +133,9 @@ export interface SkillDisplacement {
 }
 
 export interface WeaponVariantTiming {
-  castMs: number;
-  activeMs: number;
-  recoveryMs: number;
+  castMs?: number;
+  activeMs?: number;
+  recoveryMs?: number;
 }
 
 export interface WeaponVariant {

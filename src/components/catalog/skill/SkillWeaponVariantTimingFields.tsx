@@ -1,7 +1,8 @@
 import { Grid } from '@mui/material';
 import { useRef, useState } from 'react';
 import type { FieldErrors } from '../../../lib/catalogValidation';
-import type { WeaponVariant, WeaponVariantTiming } from '../../../types/catalog';
+import { compactWeaponVariantTiming } from '../../../lib/weaponVariants';
+import type { WeaponVariant } from '../../../types/catalog';
 import { DraftNumberField } from '../../form';
 
 interface TimingDraft {
@@ -25,13 +26,6 @@ function timingFromVariant(variant: WeaponVariant): TimingDraft {
   };
 }
 
-function completeTiming(draft: TimingDraft): WeaponVariantTiming | undefined {
-  if (draft.castMs === undefined || draft.activeMs === undefined || draft.recoveryMs === undefined) {
-    return undefined;
-  }
-  return { castMs: draft.castMs, activeMs: draft.activeMs, recoveryMs: draft.recoveryMs };
-}
-
 export function SkillWeaponVariantTimingFields({
   variant,
   onChange,
@@ -41,7 +35,7 @@ export function SkillWeaponVariantTimingFields({
   const lastTimingRef = useRef(variant.timing);
   const [draft, setDraft] = useState(() => timingFromVariant(variant));
 
-  if (lastTimingRef.current !== variant.timing && variant.timing) {
+  if (lastTimingRef.current !== variant.timing) {
     lastTimingRef.current = variant.timing;
     setDraft(timingFromVariant(variant));
   }
@@ -49,7 +43,7 @@ export function SkillWeaponVariantTimingFields({
   const commit = (next: TimingDraft) => {
     setDraft(next);
     const { timing: _omitted, ...rest } = variant;
-    const timing = completeTiming(next);
+    const timing = compactWeaponVariantTiming(next);
     onChange(timing ? { ...rest, timing } : rest);
   };
 

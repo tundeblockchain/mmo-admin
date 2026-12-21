@@ -17,6 +17,10 @@ const VANGUARD_SKILL_IDS = [
   'vanguard_overrun',
 ] as const;
 
+const VANGUARD_SKILLS_WITH_VARIANTS = VANGUARD_SKILL_IDS.filter(
+  (skillId) => skillId !== 'vanguard_unbreakable',
+);
+
 describe('combat-0.1.0 Vanguard weapon seed', () => {
   it('adds the two Vanguard weapons with unused wire ids 6 and 7', () => {
     const result = validateCatalogJson(readFileSync(seedPath, 'utf8'));
@@ -44,29 +48,29 @@ describe('combat-0.1.0 Vanguard weapon seed', () => {
 
     const skills = result.bundle.skill ?? [];
     for (const skillId of VANGUARD_SKILL_IDS) {
+      expect(
+        skills.find((entry: SkillDefinition) => entry.skillId === skillId),
+        skillId,
+      ).toBeDefined();
+    }
+
+    const unbreakable = skills.find((entry) => entry.skillId === 'vanguard_unbreakable');
+    expect(unbreakable?.kind).toBe('passive');
+    expect(unbreakable?.weaponVariants).toBeUndefined();
+
+    for (const skillId of VANGUARD_SKILLS_WITH_VARIANTS) {
       const skill = skills.find((entry: SkillDefinition) => entry.skillId === skillId);
-      expect(skill, skillId).toBeDefined();
-      const shortName = skillId.replace(/^vanguard_/, '');
-      expect(skill?.weaponVariants?.['1h']?.animationKey).toBe(`vanguard_${shortName}_1h`);
-      expect(skill?.weaponVariants?.['2h']?.animationKey).toBe(`vanguard_${shortName}_2h`);
+      expect(skill?.weaponVariants?.['1h']?.animationKey).toBe(`${skillId}_1h`);
+      expect(skill?.weaponVariants?.['2h']?.animationKey).toBe(`${skillId}_2h`);
     }
 
     const overrun = skills.find((entry) => entry.skillId === 'vanguard_overrun');
     const earthshatter = skills.find((entry) => entry.skillId === 'vanguard_earthshatter');
-    expect(overrun?.weaponVariants?.['1h']?.displacement).toEqual({
-      kind: 'dash',
-      maxDistance: 10,
-      durationMs: 600,
-    });
-    expect(overrun?.weaponVariants?.['2h']?.displacement).toEqual({
-      kind: 'dash',
-      maxDistance: 10,
-      durationMs: 600,
-    });
-    expect(earthshatter?.weaponVariants?.['1h']?.displacement).toEqual({
-      kind: 'leap',
-      maxDistance: 5,
-      durationMs: 250,
-    });
+    const overrunDisplacement = { kind: 'dash', maxDistance: 10, durationMs: 600 };
+    const earthshatterDisplacement = { kind: 'leap', maxDistance: 5, durationMs: 250 };
+    expect(overrun?.weaponVariants?.['1h']?.displacement).toEqual(overrunDisplacement);
+    expect(overrun?.weaponVariants?.['2h']?.displacement).toEqual(overrunDisplacement);
+    expect(earthshatter?.weaponVariants?.['1h']?.displacement).toEqual(earthshatterDisplacement);
+    expect(earthshatter?.weaponVariants?.['2h']?.displacement).toEqual(earthshatterDisplacement);
   });
 });

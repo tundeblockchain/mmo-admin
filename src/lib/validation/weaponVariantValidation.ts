@@ -51,27 +51,29 @@ function variantFieldErrors(variant: WeaponVariant, prefix: string): FieldErrors
     errors[`${prefix}.animationKey`] = EMPTY_STRING_ERROR;
   }
   if (variant.timing) {
-    requireInteger(variant.timing.castMs, errors, `${prefix}.timing.castMs`);
-    requireInteger(variant.timing.activeMs, errors, `${prefix}.timing.activeMs`);
-    requireInteger(variant.timing.recoveryMs, errors, `${prefix}.timing.recoveryMs`);
-    requireAtLeast(variant.timing.castMs, 0, errors, `${prefix}.timing.castMs`, MIN_0_INTEGER_ERROR);
-    requireAtLeast(
-      variant.timing.activeMs,
-      0,
-      errors,
-      `${prefix}.timing.activeMs`,
-      MIN_0_INTEGER_ERROR,
-    );
-    requireAtLeast(
-      variant.timing.recoveryMs,
-      0,
-      errors,
-      `${prefix}.timing.recoveryMs`,
-      MIN_0_INTEGER_ERROR,
-    );
+    Object.assign(errors, timingFieldErrors(variant.timing, `${prefix}.timing`));
   }
   if (variant.displacement) {
     Object.assign(errors, displacementFieldErrors(variant.displacement, `${prefix}.displacement`));
+  }
+  return errors;
+}
+
+function timingFieldErrors(
+  timing: NonNullable<WeaponVariant['timing']>,
+  prefix: string,
+): FieldErrors {
+  const errors: FieldErrors = {};
+  const fields = ['castMs', 'activeMs', 'recoveryMs'] as const;
+  for (const field of fields) {
+    const value = timing[field];
+    if (value === undefined) {
+      continue;
+    }
+    requireInteger(value, errors, `${prefix}.${field}`);
+    if (errors[`${prefix}.${field}`] === undefined) {
+      requireAtLeast(value, 0, errors, `${prefix}.${field}`, MIN_0_INTEGER_ERROR);
+    }
   }
   return errors;
 }

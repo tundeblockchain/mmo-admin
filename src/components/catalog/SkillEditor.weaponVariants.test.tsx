@@ -58,6 +58,11 @@ describe('SkillEditor weapon variants', () => {
     );
     await user.tab();
     expect(onUpdate.mock.calls.at(-1)?.[0].weaponVariants?.['1h']?.damageMultiplier).toBe(1.25);
+
+    const castMs = screen.getByRole('textbox', { name: 'Cast (ms)' });
+    await user.type(castMs, '100');
+    await user.tab();
+    expect(onUpdate.mock.calls.at(-1)?.[0].weaponVariants?.['1h']?.timing).toEqual({ castMs: 100 });
   });
 
   it('removes weaponVariants when both cards are disabled', async () => {

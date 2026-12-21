@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENUM_ERROR } from '../catalogSchema';
+import { ENUM_ERROR, STRING_ERROR } from '../catalogSchema';
 import { parseItemDefinition } from './parseLoot';
 import type { FieldError } from './types';
 
@@ -37,5 +37,12 @@ describe('parseItemDefinition weaponType', () => {
 
     expect(item).toBeUndefined();
     expect(errors).toContainEqual({ path: 'item.0.weaponType', message: ENUM_ERROR });
+  });
+
+  it('rejects a numeric weaponType', () => {
+    const { item, errors } = parse({ ...baseItem, weaponType: 1 });
+
+    expect(item).toBeUndefined();
+    expect(errors).toContainEqual({ path: 'item.0.weaponType', message: STRING_ERROR });
   });
 });

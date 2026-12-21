@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createDefaultSkill } from '../catalogDefaults';
 import {
+  EMPTY_STRING_ERROR,
   ENUM_ERROR,
   OBJECT_ERROR,
+  REQUIRED_ERROR,
   UNKNOWN_VARIANT_KEY_ERROR,
 } from '../catalogSchema';
 import { parseSkillDefinition } from './parseSkillCore';
@@ -83,6 +85,66 @@ describe('parseSkillDefinition weaponVariants', () => {
     expect(errors).toContainEqual({
       path: 'skill.0.weaponVariants.1h.displacement.kind',
       message: ENUM_ERROR,
+    });
+  });
+
+  it('keeps individually optional timing fields and omits an empty timing object', () => {
+    const partial = parse({
+      ...createDefaultSkill(),
+      weaponVariants: { '1h': { timing: { castMs: 100 } } },
+    });
+    expect(partial.errors).toEqual([]);
+    expect(partial.skill?.weaponVariants?.['1h']?.timing).toEqual({ castMs: 100 });
+
+    const emptyTiming = parse({
+      ...createDefaultSkill(),
+      weaponVariants: { '2h': { timing: {} } },
+    });
+    expect(emptyTiming.errors).toEqual([]);
+    expect(emptyTiming.skill?.weaponVariants?.['2h']?.timing).toBeUndefined();
+  });
+
+  it('requires every displacement field when displacement is present', () => {
+    const { skill, errors } = parse({
+      ...createDefaultSkill(),
+      weaponVariants: { '1h': { displacement: { kind: 'dash' } } },
+    });
+
+    expect(skill).toBeUndefined();
+    expect(errors).toContainEqual({
+      path: 'skill.0.weaponVariants.1h.displacement.maxDistance',
+      message: REQUIRED_ERROR,
+    });
+    expect(errors).toContainEqual({
+      path: 'skill.0.weaponVariants.1h.displacement.durationMs',
+      message: REQUIRED_ERROR,
+    });
+  });
+
+  it('accepts any non-empty animationKey and 2h on a non-weapon skill', () => {
+    const { skill, errors } = parse({
+      ...createDefaultSkill(),
+      skillId: 'vanguard_war_cry',
+      kind: 'active',
+      weaponVariants: {
+        '2h': { animationKey: 'custom_overrun_pose' },
+      },
+    });
+
+    expect(errors).toEqual([]);
+    expect(skill?.weaponVariants?.['2h']?.animationKey).toBe('custom_overrun_pose');
+  });
+
+  it('rejects an empty animationKey', () => {
+    const { skill, errors } = parse({
+      ...createDefaultSkill(),
+      weaponVariants: { '1h': { animationKey: '  ' } },
+    });
+
+    expect(skill).toBeUndefined();
+    expect(errors).toContainEqual({
+      path: 'skill.0.weaponVariants.1h.animationKey',
+      message: EMPTY_STRING_ERROR,
     });
   });
 });

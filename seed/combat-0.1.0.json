@@ -571,14 +571,6 @@
         "effectOverrides": {
           "damageReduction": 0.1
         }
-      },
-      "weaponVariants": {
-        "1h": {
-          "animationKey": "vanguard_unbreakable_1h"
-        },
-        "2h": {
-          "animationKey": "vanguard_unbreakable_2h"
-        }
       }
     },
     {

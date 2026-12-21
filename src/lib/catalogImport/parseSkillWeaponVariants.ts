@@ -1,28 +1,12 @@
-import {
-  DISPLACEMENT_KINDS,
-  ENUM_ERROR,
-  OBJECT_ERROR,
-  UNKNOWN_FIELD_ERROR,
-  UNKNOWN_VARIANT_KEY_ERROR,
-} from '../catalogSchema';
-import type {
-  DisplacementKind,
-  SkillDisplacement,
-  WeaponVariant,
-  WeaponVariantKey,
-  WeaponVariantTiming,
-  WeaponVariants,
-} from '../../types/catalog';
+import { EMPTY_STRING_ERROR, OBJECT_ERROR, UNKNOWN_VARIANT_KEY_ERROR } from '../catalogSchema';
+import type { WeaponVariant, WeaponVariantKey, WeaponVariants } from '../../types/catalog';
 import { isWeaponVariantKey } from '../weaponVariants';
 import {
-  isRecord,
-  pushError,
-  readEnum,
-  readNumber,
-  readOptionalNumber,
-  readOptionalObject,
-  readOptionalString,
-} from './parseHelpers';
+  parseDisplacement,
+  parseVariantTiming,
+  rejectUnknownFields,
+} from './parseSkillWeaponVariantFields';
+import { isRecord, pushError, readOptionalNumber, readOptionalString } from './parseHelpers';
 import type { FieldError } from './types';
 
 const VARIANT_FIELDS = new Set([
@@ -32,8 +16,6 @@ const VARIANT_FIELDS = new Set([
   'animationKey',
   'displacement',
 ]);
-const TIMING_FIELDS = new Set(['castMs', 'activeMs', 'recoveryMs']);
-const DISPLACEMENT_FIELDS = new Set(['kind', 'maxDistance', 'durationMs']);
 
 export function parseWeaponVariants(
   record: Record<string, unknown>,
@@ -110,6 +92,10 @@ function parseWeaponVariant(
   if (range === undefined && 'range' in value) {
     return undefined;
   }
+  if (animationKey !== undefined && animationKey.trim() === '') {
+    pushError(errors, `${path}.animationKey`, EMPTY_STRING_ERROR);
+    return undefined;
+  }
   if (animationKey === undefined && 'animationKey' in value) {
     return undefined;
   }
@@ -121,70 +107,4 @@ function parseWeaponVariant(
     ...(animationKey !== undefined ? { animationKey } : {}),
     ...(displacement ? { displacement } : {}),
   };
-}
-
-function parseVariantTiming(
-  record: Record<string, unknown>,
-  path: string,
-  errors: FieldError[],
-): WeaponVariantTiming | null | undefined {
-  const value = record.timing;
-  if (value === undefined) {
-    return null;
-  }
-  if (!isRecord(value)) {
-    pushError(errors, path, OBJECT_ERROR);
-    return undefined;
-  }
-  if (!rejectUnknownFields(value, TIMING_FIELDS, path, errors)) {
-    return undefined;
-  }
-  const castMs = readNumber(value, 'castMs', `${path}.castMs`, errors);
-  const activeMs = readNumber(value, 'activeMs', `${path}.activeMs`, errors);
-  const recoveryMs = readNumber(value, 'recoveryMs', `${path}.recoveryMs`, errors);
-  if (castMs === undefined || activeMs === undefined || recoveryMs === undefined) {
-    return undefined;
-  }
-  return { castMs, activeMs, recoveryMs };
-}
-
-function parseDisplacement(
-  record: Record<string, unknown>,
-  path: string,
-  errors: FieldError[],
-): SkillDisplacement | null | undefined {
-  const value = readOptionalObject(record, 'displacement', path, errors);
-  if (value === undefined) {
-    return record.displacement === undefined ? null : undefined;
-  }
-  if (!rejectUnknownFields(value, DISPLACEMENT_FIELDS, path, errors)) {
-    return undefined;
-  }
-  const kindRaw = readOptionalString(value, 'kind', `${path}.kind`, errors);
-  const kind = readEnum<DisplacementKind>(
-    kindRaw,
-    DISPLACEMENT_KINDS,
-    `${path}.kind`,
-    errors,
-    ENUM_ERROR,
-  );
-  const maxDistance = readNumber(value, 'maxDistance', `${path}.maxDistance`, errors);
-  const durationMs = readNumber(value, 'durationMs', `${path}.durationMs`, errors);
-  if (kind === undefined || maxDistance === undefined || durationMs === undefined) {
-    return undefined;
-  }
-  return { kind, maxDistance, durationMs };
-}
-
-function rejectUnknownFields(
-  record: Record<string, unknown>,
-  allowed: ReadonlySet<string>,
-  path: string,
-  errors: FieldError[],
-): boolean {
-  const extra = Object.keys(record).filter((key) => !allowed.has(key));
-  extra.forEach((key) => {
-    pushError(errors, `${path}.${key}`, UNKNOWN_FIELD_ERROR);
-  });
-  return extra.length === 0;
 }

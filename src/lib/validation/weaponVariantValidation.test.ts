@@ -47,6 +47,14 @@ describe('weaponVariantValidation', () => {
     expect(errors['weaponVariants.1h.displacement.durationMs']).toBe(DISPLACEMENT_DURATION_ERROR);
   });
 
+  it('accepts a partial timing override', () => {
+    expect(
+      getWeaponVariantsFieldErrors({
+        '1h': { timing: { recoveryMs: 400 } },
+      }),
+    ).toEqual({});
+  });
+
   it('blocks saving a skill whose variant displacement is invalid', () => {
     const skill = {
       ...createDefaultSkill(),

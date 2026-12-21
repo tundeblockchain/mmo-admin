@@ -14,4 +14,11 @@ describe('weaponVariants', () => {
       replaceVariant(undefined, '2h', { animationKey: '  ', damageMultiplier: 1.5 }),
     ).toEqual({ '2h': { damageMultiplier: 1.5 } });
   });
+
+  it('omits empty timing and keeps a partial timing override', () => {
+    expect(replaceVariant(undefined, '1h', { timing: {} })).toEqual({ '1h': {} });
+    expect(replaceVariant(undefined, '1h', { timing: { activeMs: 250 } })).toEqual({
+      '1h': { timing: { activeMs: 250 } },
+    });
+  });
 });
