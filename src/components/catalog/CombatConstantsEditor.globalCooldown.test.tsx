@@ -35,6 +35,25 @@ async function openGlobalCooldown(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('CombatConstantsEditor timing.globalCooldown', () => {
+  it('shows every timing field label', async () => {
+    const user = userEvent.setup();
+    mountEditor({
+      ...createDefaultCombatConstants(),
+      timing: {
+        globalCooldown: 0.75,
+        outOfCombatHpRegen: 0.05,
+        outOfCombatResourceRegen: 0.1,
+        combatDropoffSeconds: 10,
+      },
+    });
+
+    await user.click(screen.getByRole('button', { name: /^timing$/i }));
+    expect(screen.getByRole('textbox', { name: 'Global Cooldown' })).toBeVisible();
+    expect(screen.getByRole('spinbutton', { name: 'Out-of-Combat HP Regen (%)' })).toBeVisible();
+    expect(screen.getByRole('spinbutton', { name: 'Out-of-Combat Resource Regen (%)' })).toBeVisible();
+    expect(screen.getByRole('spinbutton', { name: 'Combat Dropoff (seconds)' })).toBeVisible();
+  });
+
   it('loads a seeded 0.75 value as seconds without percent conversion', async () => {
     const user = userEvent.setup();
     mountEditor({

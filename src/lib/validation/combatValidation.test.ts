@@ -20,6 +20,29 @@ describe('getCombatConstantsFieldErrors timing.globalCooldown', () => {
     ).toEqual({});
   });
 
+  it('accepts every contract timing key together', () => {
+    expect(
+      getCombatConstantsFieldErrors({
+        ...createDefaultCombatConstants(),
+        timing: {
+          globalCooldown: 0.75,
+          outOfCombatHpRegen: 0.05,
+          outOfCombatResourceRegen: 0.1,
+          combatDropoffSeconds: 10,
+        },
+      }),
+    ).toEqual({});
+  });
+
+  it('rejects a non-finite out-of-combat regen value', () => {
+    expect(
+      getCombatConstantsFieldErrors({
+        ...createDefaultCombatConstants(),
+        timing: { outOfCombatHpRegen: Number.NaN },
+      })['timing.outOfCombatHpRegen'],
+    ).toBe(NUMBER_ERROR);
+  });
+
   it('rejects negatives, NaN, and Infinity', () => {
     expect(
       getCombatConstantsFieldErrors({

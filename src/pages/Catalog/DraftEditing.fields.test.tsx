@@ -155,6 +155,7 @@ describe('Draft Editing and Publishing', { timeout: 15_000 }, () => {
         data: {
           statCaps: { softCap: number; hardCap: number; softCapPenalty: number };
           dodge: { baseDodgeChance: number; maxDodgeChance: number };
+          timing: Record<string, number>;
         };
       };
       expect(posted.data.statCaps).toEqual({
@@ -165,6 +166,12 @@ describe('Draft Editing and Publishing', { timeout: 15_000 }, () => {
       expect(posted.data.dodge).toEqual({
         baseDodgeChance: 0.02,
         maxDodgeChance: 0.45,
+      });
+      expect(posted.data.timing).toEqual({
+        globalCooldown: 0.75,
+        outOfCombatHpRegen: 0.05,
+        outOfCombatResourceRegen: 0.1,
+        combatDropoffSeconds: 10,
       });
     });
 

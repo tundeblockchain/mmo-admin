@@ -194,6 +194,9 @@ export const mockCombatConstantsCatalog: CombatConstantsCatalogData = {
     },
     timing: {
       globalCooldown: 0.75,
+      outOfCombatHpRegen: 0.05,
+      outOfCombatResourceRegen: 0.1,
+      combatDropoffSeconds: 10,
     },
   },
 };
