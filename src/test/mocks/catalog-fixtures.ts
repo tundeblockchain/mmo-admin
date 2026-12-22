@@ -192,5 +192,8 @@ export const mockCombatConstantsCatalog: CombatConstantsCatalogData = {
       baseDodgeChance: 0.02,
       maxDodgeChance: 0.4,
     },
+    timing: {
+      globalCooldown: 0.75,
+    },
   },
 };

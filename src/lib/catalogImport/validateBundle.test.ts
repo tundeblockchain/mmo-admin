@@ -43,6 +43,7 @@ describe('validateCatalogBundle', () => {
     if (result.ok) {
       expect(result.bundle.skill).toHaveLength(48);
       expect(result.bundle.class).toHaveLength(6);
+      expect(result.bundle['combat-constants']?.timing?.globalCooldown).toBe(0.75);
     }
   });
 

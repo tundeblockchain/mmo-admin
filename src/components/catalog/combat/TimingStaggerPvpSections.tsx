@@ -1,7 +1,16 @@
 import { Grid } from '@mui/material';
 import type { FieldErrors } from '../../../lib/catalogValidation';
+import {
+  GLOBAL_COOLDOWN_HELPER_TEXT,
+  setTimingGlobalCooldown,
+} from '../../../lib/timingGlobalCooldown';
 import type { CombatConstantsData } from '../../../types/catalog';
-import { EditorAccordion, OptionalNumberField, OptionalPercentField } from '../../form';
+import {
+  DraftNumberField,
+  EditorAccordion,
+  OptionalNumberField,
+  OptionalPercentField,
+} from '../../form';
 
 interface TimingStaggerPvpSectionsProps {
   data: CombatConstantsData;
@@ -22,17 +31,17 @@ export function TimingStaggerPvpSections({
     <>
       <EditorAccordion title="Timing">
         <Grid container spacing={2}>
-          <Grid size={{ xs: 6, md: 3 }}>
-            <OptionalNumberField
+          <Grid size={{ xs: 12, md: 6 }}>
+            <DraftNumberField
               label="Global Cooldown"
               value={data.timing?.globalCooldown}
-              onChange={(value) =>
-                patch((current) => ({
-                  ...current,
-                  timing: { ...current.timing, globalCooldown: value },
-                }))
-              }
-              step={0.1}
+              onChange={(value) => {
+                if (value === data.timing?.globalCooldown) {
+                  return;
+                }
+                onUpdate(setTimingGlobalCooldown(data, value));
+              }}
+              helperText={GLOBAL_COOLDOWN_HELPER_TEXT}
               error={fieldErrors['timing.globalCooldown']}
             />
           </Grid>

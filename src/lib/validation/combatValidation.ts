@@ -1,6 +1,7 @@
-import { REQUIRED_ERROR } from '../catalogSchema';
+import { MIN_0_NUMBER_ERROR, REQUIRED_ERROR } from '../catalogSchema';
 import type { CombatConstantsData } from '../../types/catalog';
 import {
+  requireAtLeast,
   requireFinite,
   requireInteger,
   requireOptionalFinite,
@@ -60,7 +61,15 @@ export function getCombatConstantsFieldErrors(data: CombatConstantsData): FieldE
   requireOptionalFinite(data.dodge?.baseDodgeChance, errors, 'dodge.baseDodgeChance');
   requireOptionalFinite(data.dodge?.maxDodgeChance, errors, 'dodge.maxDodgeChance');
 
-  requireOptionalFinite(data.timing?.globalCooldown, errors, 'timing.globalCooldown');
+  if (data.timing?.globalCooldown !== undefined) {
+    requireAtLeast(
+      data.timing.globalCooldown,
+      0,
+      errors,
+      'timing.globalCooldown',
+      MIN_0_NUMBER_ERROR,
+    );
+  }
   requireOptionalFinite(data.timing?.outOfCombatHpRegen, errors, 'timing.outOfCombatHpRegen');
   requireOptionalFinite(data.timing?.outOfCombatResourceRegen, errors, 'timing.outOfCombatResourceRegen');
   requireOptionalFinite(data.timing?.combatDropoffSeconds, errors, 'timing.combatDropoffSeconds');
