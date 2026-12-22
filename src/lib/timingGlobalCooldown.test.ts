@@ -5,13 +5,29 @@ import { setTimingGlobalCooldown } from './timingGlobalCooldown';
 describe('setTimingGlobalCooldown', () => {
   it('omits the nested field instead of writing a default', () => {
     const data = setTimingGlobalCooldown(
-      { ...createDefaultCombatConstants(), timing: { globalCooldown: 0.75, combatDropoffSeconds: 10 } },
+      {
+        ...createDefaultCombatConstants(),
+        timing: {
+          globalCooldown: 0.75,
+          outOfCombatHpRegen: 0.05,
+          outOfCombatResourceRegen: 0.1,
+          combatDropoffSeconds: 10,
+        },
+      },
       undefined,
     );
 
-    expect(data.timing).toEqual({ combatDropoffSeconds: 10 });
+    expect(data.timing).toEqual({
+      outOfCombatHpRegen: 0.05,
+      outOfCombatResourceRegen: 0.1,
+      combatDropoffSeconds: 10,
+    });
     expect(Object.prototype.hasOwnProperty.call(data.timing, 'globalCooldown')).toBe(false);
-    expect(JSON.parse(JSON.stringify(data)).timing).toEqual({ combatDropoffSeconds: 10 });
+    expect(JSON.parse(JSON.stringify(data)).timing).toEqual({
+      outOfCombatHpRegen: 0.05,
+      outOfCombatResourceRegen: 0.1,
+      combatDropoffSeconds: 10,
+    });
   });
 
   it('drops an empty timing object when globalCooldown was the only key', () => {

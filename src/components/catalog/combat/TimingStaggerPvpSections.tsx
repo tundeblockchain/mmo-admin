@@ -31,7 +31,7 @@ export function TimingStaggerPvpSections({
     <>
       <EditorAccordion title="Timing">
         <Grid container spacing={2}>
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <DraftNumberField
               label="Global Cooldown"
               value={data.timing?.globalCooldown}
@@ -45,7 +45,7 @@ export function TimingStaggerPvpSections({
               error={fieldErrors['timing.globalCooldown']}
             />
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <OptionalPercentField
               label="Out-of-Combat HP Regen"
               value={data.timing?.outOfCombatHpRegen}
@@ -58,7 +58,7 @@ export function TimingStaggerPvpSections({
               error={fieldErrors['timing.outOfCombatHpRegen']}
             />
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <OptionalPercentField
               label="Out-of-Combat Resource Regen"
               value={data.timing?.outOfCombatResourceRegen}
@@ -71,7 +71,7 @@ export function TimingStaggerPvpSections({
               error={fieldErrors['timing.outOfCombatResourceRegen']}
             />
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <OptionalNumberField
               label="Combat Dropoff (seconds)"
               value={data.timing?.combatDropoffSeconds}

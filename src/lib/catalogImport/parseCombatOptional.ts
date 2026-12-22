@@ -1,5 +1,6 @@
 import { NUMBER_ERROR, REQUIRED_ERROR } from '../catalogSchema';
 import type { CombatConstantsData } from '../../types/catalog';
+import { parseCombatTiming } from './parseCombatTiming';
 import { pushError, readBoolean, readOptionalNumber, readOptionalObject } from './parseHelpers';
 import type { FieldError } from './types';
 
@@ -27,16 +28,16 @@ export function parseOptionalCombat(
     `${path}.status.resistanceConstant`,
     errors,
   );
-  const globalCooldown = readNestedNumber(
-    record,
-    ['timing', 'globalCooldown'],
-    `${path}.timing.globalCooldown`,
-    errors,
-  );
+  const timing = parseCombatTiming(record, `${path}.timing`, errors);
   const pvp = parsePvp(record, `${path}.pvp`, errors);
   const additionalConstants = parseAdditionalConstants(record, `${path}.additionalConstants`, errors);
 
-  if (glancingHit === undefined || pvp === undefined || additionalConstants === undefined) {
+  if (
+    glancingHit === undefined ||
+    timing === undefined ||
+    pvp === undefined ||
+    additionalConstants === undefined
+  ) {
     return undefined;
   }
 
@@ -45,7 +46,7 @@ export function parseOptionalCombat(
     ...(weakPoint !== undefined ? { accuracy: { weakPoint: { precisionMultiplier: weakPoint } } } : {}),
     ...(glancingHit ? { glancingHit } : {}),
     ...(resistanceConstant !== undefined ? { status: { resistanceConstant } } : {}),
-    ...(globalCooldown !== undefined ? { timing: { globalCooldown } } : {}),
+    ...(timing ? { timing } : {}),
     ...(pvp ? { pvp } : {}),
     ...(additionalConstants ? { additionalConstants } : {}),
   };
